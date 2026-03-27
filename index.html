@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barnes Rd Development | 1125 Barnes Rd, Antioch, TN</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root {
+  --navy:#1a2332;--navy2:#243044;--gold:#c9a84c;--gold2:#e8c96a;
+  --cream:#f8f6f1;--cream2:#f0ede4;--text:#1a2332;--muted:#5a6478;
+  --light:#8a94a6;--white:#fff;--green:#2d7a4f;--green-bg:#eaf4ee;
+  --amber:#b05e00;--amber-bg:#fef3e2;--red:#c0392b;--border:#e0dbd0;--border2:#c8c2b4;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Georgia',serif;background:var(--cream);color:var(--text);font-size:16px;line-height:1.7}
+.site-header{background:var(--navy);padding:14px 32px;display:flex;align-items:center;justify-content:space-between}
+.site-header img{height:36px}
+.hdr-r{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:rgba(255,255,255,.45);letter-spacing:.06em;text-align:right;line-height:1.5}
+.hero{background:var(--navy);padding:60px 32px 68px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(201,168,76,.03) 40px,rgba(201,168,76,.03) 41px)}
+.hero-eye{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.hero h1{font-size:clamp(28px,5vw,52px);font-weight:normal;color:#fff;line-height:1.15;margin-bottom:10px}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-sub{font-family:'Helvetica Neue',sans-serif;font-size:15px;color:rgba(255,255,255,.5);max-width:540px;margin:0 auto 36px;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;flex-wrap:wrap;max-width:860px;margin:0 auto;border:.5px solid rgba(201,168,76,.3);border-radius:4px;overflow:hidden}
+.hstat{flex:1;min-width:130px;padding:18px 16px;border-right:.5px solid rgba(201,168,76,.2);text-align:center}
+.hstat:last-child{border-right:none}
+.hstat-v{font-size:24px;color:var(--gold);display:block;line-height:1.1}
+.hstat-l{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.07em;margin-top:4px;display:block}
+.container{max-width:960px;margin:0 auto;padding:0 24px}
+.section{padding:52px 0}
+.section+.section{border-top:.5px solid var(--border)}
+.sec-eye{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.sec-h{font-size:28px;font-weight:normal;color:var(--navy);line-height:1.25;margin-bottom:8px}
+.sec-h em{font-style:italic;color:var(--gold)}
+.sec-p{font-family:'Helvetica Neue',sans-serif;font-size:14px;color:var(--muted);max-width:680px;margin-bottom:32px;line-height:1.7}
+.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sc{background:var(--white);border:.5px solid var(--border);border-radius:4px;padding:18px 20px}
+.sc.gold{border-color:var(--gold);border-width:1.5px}
+.sc.grn{border-color:var(--green);border-width:1.5px}
+.sc-l{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--light);margin-bottom:5px}
+.sc-v{font-size:24px;font-weight:normal;color:var(--navy);line-height:1.1}
+.sc-v.g{color:var(--green)}.sc-v.a{color:var(--amber)}.sc-v.r{color:var(--red)}
+.sc-s{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--light);margin-top:4px}
+
+/* ENGINE */
+.eng{background:var(--navy);border-radius:4px;overflow:hidden}
+.eng-hdr{padding:22px 28px;border-bottom:.5px solid rgba(201,168,76,.2)}
+.eng-hdr h3{font-size:18px;font-weight:normal;color:#fff;margin-bottom:4px}
+.eng-hdr p{font-family:'Helvetica Neue',sans-serif;font-size:12px;color:rgba(255,255,255,.4);line-height:1.5}
+.eng-sliders{padding:22px 28px;border-bottom:.5px solid rgba(255,255,255,.07)}
+.sl-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.sl-row:last-child{margin-bottom:0}
+.sl-lbl{font-family:'Helvetica Neue',sans-serif;font-size:12px;color:rgba(255,255,255,.55);min-width:165px}
+.sl-row input[type=range]{flex:1;accent-color:var(--gold);height:4px}
+.sl-val{font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:500;color:var(--gold);min-width:110px;text-align:right}
+.be-block{padding:14px 28px;border-bottom:.5px solid rgba(255,255,255,.06)}
+.be-lbl{font-family:'Helvetica Neue',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.3);margin-bottom:8px}
+.be-track{height:8px;background:rgba(255,255,255,.08);border-radius:4px;position:relative}
+.be-fill{height:100%;border-radius:4px;transition:width .35s,background .35s;min-width:2px}
+.be-target-line{position:absolute;top:-3px;bottom:-3px;width:2px;background:rgba(255,255,255,.25);border-radius:1px}
+.be-marks{display:flex;justify-content:space-between;margin-top:5px}
+.be-m{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.25)}
+.be-status{font-family:'Helvetica Neue',sans-serif;font-size:12px;font-weight:500;margin-top:7px}
+.eng-grid{padding:22px 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ec{background:rgba(255,255,255,.04);border:.5px solid rgba(255,255,255,.08);border-radius:4px;padding:13px 15px}
+.ec.acc{background:rgba(201,168,76,.08);border-color:rgba(201,168,76,.3)}
+.ec.pos{background:rgba(45,122,79,.1);border-color:rgba(45,122,79,.3)}
+.ec-l{font-family:'Helvetica Neue',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:rgba(255,255,255,.32);margin-bottom:3px}
+.ec-v{font-size:20px;color:#fff;line-height:1.1}
+.ec-v.gold{color:var(--gold)}.ec-v.grn{color:#5ec98a}.ec-v.red{color:#e07070}.ec-v.amb{color:#e8b84b}
+.ec-s{font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.28);margin-top:3px}
+.eng-verdict{padding:15px 28px;background:rgba(201,168,76,.06);border-top:.5px solid rgba(201,168,76,.15)}
+.ev{font-family:'Helvetica Neue',sans-serif;font-size:13px;color:rgba(255,255,255,.58);line-height:1.65}
+.ev strong{color:var(--gold);font-weight:500}
+
+/* TABLES */
+.dt{width:100%;border-collapse:collapse;font-family:'Helvetica Neue',sans-serif;font-size:13px}
+.dt thead th{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--light);text-align:left;padding:9px 11px;border-bottom:1px solid var(--border);background:var(--cream)}
+.dt thead th:not(:first-child){text-align:right}
+.dt tbody td{padding:9px 11px;border-bottom:.5px solid var(--border);color:var(--text);vertical-align:top}
+.dt tbody td:not(:first-child){text-align:right}
+.dt tbody tr:last-child td{border-bottom:none}
+.dt .tr-tot td{font-weight:500;border-top:1.5px solid var(--border2);background:var(--cream)}
+.dt .tr-sub td{font-weight:500;color:var(--green)}
+.dt tbody tr:hover td{background:var(--cream2)}
+.vg{color:var(--green);font-weight:500}.va{color:var(--amber);font-weight:500}.vr{color:var(--red)}
+
+/* PRO FORMA */
+.pf{background:var(--white);border:.5px solid var(--border);border-radius:4px;overflow:hidden}
+.tab-bar{display:flex;background:var(--navy);overflow-x:auto}
+.tbtn{font-family:'Helvetica Neue',sans-serif;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.4);padding:13px 18px;border:none;background:none;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent}
+.tbtn:hover{color:rgba(255,255,255,.7)}.tbtn.on{color:var(--gold);border-bottom-color:var(--gold)}
+.tpanel{display:none;padding:28px 30px}.tpanel.on{display:block}
+.tp-ttl{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--light);margin-bottom:12px}
+.tp-note{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--light);margin-top:10px;font-style:italic;line-height:1.5}
+
+/* TIMELINE */
+.tl{padding-left:24px;position:relative}
+.tl-spine{position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--border)}
+.tl-phase{font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:22px 0 10px;padding-left:2px}
+.tl-phase:first-child{margin-top:0}
+.tl-item{position:relative;margin-bottom:16px}
+.tl-dot{position:absolute;left:-20px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--border);border:2px solid var(--cream)}
+.tl-dot.on{background:var(--gold)}.tl-dot.done{background:var(--green)}
+.tl-h{font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:500;color:var(--navy);margin-bottom:2px}
+.tl-b{font-family:'Helvetica Neue',sans-serif;font-size:12px;color:var(--muted);line-height:1.5}
+
+/* MISC */
+.comp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:24px}
+.cc{background:var(--white);border:.5px solid var(--border);border-radius:4px;padding:16px 18px}
+.cc-name{font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:500;color:var(--navy);margin-bottom:2px}
+.cc-desc{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--light);margin-bottom:10px}
+.cr{display:flex;justify-content:space-between;font-family:'Helvetica Neue',sans-serif;font-size:12px;padding:4px 0;border-bottom:.5px solid var(--border)}
+.cr:last-child{border-bottom:none}
+.cr-l{color:var(--light)}.cr-v{font-weight:500;color:var(--navy)}
+.callout{background:var(--navy);border-radius:4px;padding:24px 28px;color:#fff;margin:24px 0}
+.callout p{font-family:'Helvetica Neue',sans-serif;font-size:13px;color:rgba(255,255,255,.58);line-height:1.7}
+.callout strong{color:var(--gold);font-weight:500}
+.badge{display:inline-block;font-family:'Helvetica Neue',sans-serif;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:2px;margin-bottom:8px}
+.b-gold{background:rgba(201,168,76,.15);color:#8a6a10}
+.b-grn{background:var(--green-bg);color:var(--green)}
+.b-amb{background:var(--amber-bg);color:var(--amber)}
+.hs-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hsc{border:.5px solid var(--border);border-radius:4px;padding:20px 22px;background:var(--white)}
+.hsc.sell{border-color:var(--amber)}.hsc.hold{border-color:var(--green);border-width:1.5px}
+.hsc-title{font-family:'Helvetica Neue',sans-serif;font-size:14px;font-weight:500;color:var(--navy);margin-bottom:3px}
+.hsc-sub{font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--light);margin-bottom:14px}
+.hr-row{display:flex;justify-content:space-between;font-family:'Helvetica Neue',sans-serif;font-size:12px;padding:4px 0;border-bottom:.5px solid var(--border)}
+.hr-row:last-child{border-bottom:none}
+.hr-l{color:var(--muted)}.hr-v{font-weight:500;color:var(--navy)}.hr-v.g{color:var(--green)}
+hr.div{border:none;border-top:.5px solid var(--border);margin:22px 0}
+.chart-wrap{position:relative;width:100%}
+.site-footer{background:var(--navy);color:rgba(255,255,255,.35);font-family:'Helvetica Neue',sans-serif;font-size:11px;padding:26px 32px;text-align:center;line-height:1.8}
+.site-footer a{color:rgba(255,255,255,.45)}
+@media(max-width:680px){
+  .g3,.g4,.eng-grid{grid-template-columns:1fr 1fr}
+  .g2,.comp-grid,.hs-grid{grid-template-columns:1fr}
+  .hero h1{font-size:26px}
+  .tpanel{padding:18px 14px}
+  .eng-sliders,.eng-grid,.eng-hdr,.eng-verdict,.be-block{padding-left:16px;padding-right:16px}
+  .sl-lbl{min-width:120px;font-size:11px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <img src="https://kvcore-library.s3.amazonaws.com/remax1stchoice8207/images/03b9616f75a8e185d56a93c799829fdf.png" alt="RE/MAX 1st Choice">
+  <div class="hdr-r">Development Analysis Report<br>Jason Kaczmarski Team · RE/MAX 1st Choice</div>
+</header>
+
+<section class="hero">
+  <div class="hero-eye">Development Analysis · 1125 Barnes Rd, Antioch, TN 37013</div>
+  <h1>Barnes Rd <em>Development</em><br>Strategy &amp; Pro Forma</h1>
+  <p class="hero-sub">Data-driven analysis of 6.96 acres in Cane Ridge — new-build single-family community, rental-first hold strategy.</p>
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-v">6.96 ac</span><span class="hstat-l">Site size</span></div>
+    <div class="hstat"><span class="hstat-v" id="hs-units">19</span><span class="hstat-l">Planned units</span></div>
+    <div class="hstat"><span class="hstat-v" id="hs-held">19</span><span class="hstat-l">Units held</span></div>
+    <div class="hstat"><span class="hstat-v" id="hs-gross">$41,800/mo</span><span class="hstat-l">Gross rental income</span></div>
+    <div class="hstat"><span class="hstat-v" id="hs-pv">$4.66M</span><span class="hstat-l">Portfolio value</span></div>
+  </div>
+</section>
+
+<!-- DECISION ENGINE -->
+<section class="section">
+  <div class="container">
+    <div class="sec-eye">Decision engine</div>
+    <h2 class="sec-h">Model your <em>ideal outcome</em><br>before committing to anything</h2>
+    <p class="sec-p">Default: 19 units, all held as rentals — the owner's preferred scenario. Slide "units sold" to explore selling any number from 0 to all. Every number updates instantly.</p>
+
+    <div class="eng">
+      <div class="eng-hdr">
+        <h3>Barnes Rd · Interactive financial model</h3>
+        <p>Six sliders · all outputs live · income break-even target: $25,000/mo gross</p>
+      </div>
+
+      <div class="eng-sliders">
+        <div class="sl-row">
+          <span class="sl-lbl">Total units built</span>
+          <input type="range" id="e-units" min="15" max="30" step="1" value="19">
+          <span class="sl-val" id="ev-units">19 units</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Avg sqft / unit</span>
+          <input type="range" id="e-sqft" min="1200" max="2600" step="50" value="1600">
+          <span class="sl-val" id="ev-sqft">1,600 sqft</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Build cost / sqft</span>
+          <input type="range" id="e-build" min="140" max="225" step="5" value="160">
+          <span class="sl-val" id="ev-build">$160 / sqft</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Units sold (0 = full hold)</span>
+          <input type="range" id="e-sell" min="0" max="19" step="1" value="0">
+          <span class="sl-val" id="ev-sell">0 sold · 19 held</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Avg sale price / unit</span>
+          <input type="range" id="e-price" min="300000" max="800000" step="5000" value="447000">
+          <span class="sl-val" id="ev-price">$447K</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Avg rent / unit / mo</span>
+          <input type="range" id="e-rent" min="1500" max="3500" step="50" value="2200">
+          <span class="sl-val" id="ev-rent">$2,200 / mo</span>
+        </div>
+      </div>
+
+      <div class="be-block">
+        <div class="be-lbl">Gross monthly income vs. $25,000 / mo break-even target</div>
+        <div class="be-track">
+          <div class="be-fill" id="be-fill" style="width:0%"></div>
+          <div class="be-target-line" id="be-tline"></div>
+        </div>
+        <div class="be-marks">
+          <span class="be-m">$0</span>
+          <span class="be-m">$25K target</span>
+          <span class="be-m" id="be-max">$41.8K</span>
+        </div>
+        <div class="be-status" id="be-status"></div>
+      </div>
+
+      <div class="eng-grid">
+        <div class="ec"><div class="ec-l">Units held as rentals</div><div class="ec-v gold" id="er-held">19</div><div class="ec-s">of 19 total</div></div>
+        <div class="ec"><div class="ec-l">Gross monthly income</div><div class="ec-v" id="er-gross">$41,800</div><div class="ec-s">held units × rent</div></div>
+        <div class="ec acc"><div class="ec-l">vs. $25K break-even</div><div class="ec-v gold" id="er-vbe">+$16,800</div><div class="ec-s">above / (below) target</div></div>
+        <div class="ec"><div class="ec-l">Annual gross rent</div><div class="ec-v" id="er-ann">$501.6K</div><div class="ec-s">held units</div></div>
+        <div class="ec"><div class="ec-l">NOI (55.8% margin)</div><div class="ec-v" id="er-noi">$279.9K</div><div class="ec-s">after all expenses</div></div>
+        <div class="ec"><div class="ec-l">Total project cost</div><div class="ec-v" id="er-cost">$5.95M</div><div class="ec-s">all-in, 19 units</div></div>
+        <div class="ec"><div class="ec-l">Net from sales</div><div class="ec-v" id="er-sales">$0</div><div class="ec-s">after 6% commissions</div></div>
+        <div class="ec acc"><div class="ec-l">Still to fund</div><div class="ec-v amb" id="er-gap">$5.95M</div><div class="ec-s">loan or portfolio sales</div></div>
+        <div class="ec"><div class="ec-l">Portfolio value @ 6% cap</div><div class="ec-v gold" id="er-pv">$4.66M</div><div class="ec-s">NOI ÷ 0.06</div></div>
+        <div class="ec pos"><div class="ec-l">Total wealth created</div><div class="ec-v grn" id="er-wealth">$4.66M</div><div class="ec-s">portfolio + sales surplus</div></div>
+        <div class="ec"><div class="ec-l">Equity multiple</div><div class="ec-v gold" id="er-mult">13.3×</div><div class="ec-s">on $350K land cost</div></div>
+        <div class="ec"><div class="ec-l">Hard cost / unit</div><div class="ec-v" id="er-hcpu">$256K</div><div class="ec-s">at current settings</div></div>
+      </div>
+
+      <div class="eng-verdict">
+        <div class="ev" id="ev-text">Adjust sliders to model your scenario.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET CONTEXT -->
+<section class="section">
+  <div class="container">
+    <div class="sec-eye">Market context</div>
+    <h2 class="sec-h">Where Barnes Rd fits in<br>the <em>Cane Ridge market</em></h2>
+    <p class="sec-p">200+ closed rental leases, 18 months of townhome and detached sales, and the full new construction comp set — all from Realtracs MLS — establish the pricing floor, ceiling, and rental income potential.</p>
+
+    <div class="g4" style="margin-bottom:28px">
+      <div class="sc"><div class="sc-l">Rental median (3BR, Antioch)</div><div class="sc-v">$2,080<small style="font-size:13px">/mo</small></div><div class="sc-s">200+ closed leases · last 12 mo</div></div>
+      <div class="sc"><div class="sc-l">New construction target</div><div class="sc-v">$430–470K</div><div class="sc-s">Burkitt Ridge new build comps</div></div>
+      <div class="sc gold"><div class="sc-l">1125 Barnes Rd (on-site comp)</div><div class="sc-v">$2,300<small style="font-size:13px">/mo</small></div><div class="sc-s">1,719 sqft · $1.34/sqft closed</div></div>
+      <div class="sc"><div class="sc-l">Burkitt Ridge rental ceiling</div><div class="sc-v">$2,400<small style="font-size:13px">/mo</small></div><div class="sc-s">1,265 sqft · $1.90/sqft closed</div></div>
+    </div>
+
+    <div class="comp-grid">
+      <div class="cc">
+        <div class="cc-name">Somerset Valley Dr — across the street</div>
+        <div class="cc-desc">Alley-entry detached · active for-sale comps</div>
+        <div class="cr"><span class="cr-l">Price range</span><span class="cr-v">$400K–$490K</span></div>
+        <div class="cr"><span class="cr-l">Size</span><span class="cr-v">1,316–2,231 sqft</span></div>
+        <div class="cr"><span class="cr-l">Type</span><span class="cr-v">3BR, 2/1 bath</span></div>
+        <div class="cr"><span class="cr-l">Role</span><span class="cr-v">Commodity price ceiling</span></div>
+      </div>
+      <div class="cc">
+        <div class="cc-name">Burkitt Ridge — strongest new build analog</div>
+        <div class="cc-desc">New construction townhomes · southern Davidson Co.</div>
+        <div class="cr"><span class="cr-l">Closed sale range</span><span class="cr-v">$346K–$492K</span></div>
+        <div class="cr"><span class="cr-l">SP/sqft</span><span class="cr-v">$275–$326/sqft</span></div>
+        <div class="cr"><span class="cr-l">Avg days on market</span><span class="cr-v">8 days (new build)</span></div>
+        <div class="cr"><span class="cr-l">Role</span><span class="cr-v">Price &amp; rent benchmark</span></div>
+      </div>
+      <div class="cc">
+        <div class="cc-name">Barnes Cove — directly behind site</div>
+        <div class="cc-desc">Established neighborhood · HOA stub connection</div>
+        <div class="cr"><span class="cr-l">Recent sold range</span><span class="cr-v">$472K–$549K</span></div>
+        <div class="cr"><span class="cr-l">Sunnywood Dr stub</span><span class="cr-v">Prior HOA discussions</span></div>
+        <div class="cr"><span class="cr-l">Council member</span><span class="cr-v">HOA member · supportive</span></div>
+        <div class="cr"><span class="cr-l">Role</span><span class="cr-v">Political &amp; area ceiling</span></div>
+      </div>
+      <div class="cc">
+        <div class="cc-name">Cedars of Cane Ridge — new detached</div>
+        <div class="cc-desc">New construction detached · 55+ community nearby</div>
+        <div class="cr"><span class="cr-l">Closed range</span><span class="cr-v">$410K–$480K</span></div>
+        <div class="cr"><span class="cr-l">SP/sqft</span><span class="cr-v">$218–$258/sqft</span></div>
+        <div class="cr"><span class="cr-l">Size</span><span class="cr-v">1,815–2,019 sqft</span></div>
+        <div class="cr"><span class="cr-l">Role</span><span class="cr-v">Adjacent new-build data</span></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>The land basis is the entire story.</strong>
+      <p>One parcel inherited. One purchased at $350,000. Effective land cost per unit across 19 units: ~$18,400. A production builder acquiring this site at market would carry $80,000–$100,000/unit in land cost. That gap is the owner's structural advantage — it is what makes holding every unit viable where it would not be for anyone else. The goal is not to sell. The goal is to build a rental community that replaces the existing aging portfolio, one new door at a time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRO FORMA TABS -->
+<section class="section">
+  <div class="container">
+    <div class="sec-eye">Full pro forma</div>
+    <h2 class="sec-h">19-Unit Development<br><em>Detailed Financial Model</em></h2>
+    <p class="sec-p">Five panels: cost stack, sales and hold scenarios, construction cash flow, rental income detail, and project timeline. All panels default to the full-hold scenario.</p>
+  </div>
+  <div class="container">
+    <div class="pf">
+      <div class="tab-bar">
+        <button class="tbtn on" onclick="showTab('costs',this)">Cost stack</button>
+        <button class="tbtn" onclick="showTab('sales',this)">Sales &amp; hold</button>
+        <button class="tbtn" onclick="showTab('cashflow',this)">Cash flow</button>
+        <button class="tbtn" onclick="showTab('rental',this)">Rental income</button>
+        <button class="tbtn" onclick="showTab('timeline',this)">Timeline</button>
+      </div>
+
+      <!-- COSTS -->
+      <div id="tp-costs" class="tpanel on">
+        <div class="tp-ttl">Total cost stack — 19 units (updates with unit count &amp; sqft sliders)</div>
+        <table class="dt" style="margin-bottom:14px">
+          <thead><tr><th>Cost category</th><th>Per unit</th><th>Total</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Hard construction (1,600 sqft @ $160/sqft)</td><td>$256,000</td><td id="ct-hard">$4,864,000</td><td style="color:var(--light);font-size:12px">Builder-locked rate</td></tr>
+            <tr><td>Site work &amp; infrastructure</td><td>$16,000</td><td id="ct-infra">$304,000</td><td style="color:var(--light);font-size:12px">Roads, utilities, grading, Sunnywood stub</td></tr>
+            <tr><td>Amenity package (dog park, landscaping, gathering space)</td><td>$4,000</td><td id="ct-amen">$76,000</td><td style="color:var(--light);font-size:12px">One-time community cost</td></tr>
+            <tr><td>Architecture &amp; engineering</td><td>$6,000</td><td id="ct-arch">$114,000</td><td style="color:var(--light);font-size:12px">Crunk Engineering engaged</td></tr>
+            <tr><td>Permits &amp; impact fees</td><td>$5,200</td><td id="ct-permits">$98,800</td><td style="color:var(--light);font-size:12px">Metro Nashville estimate</td></tr>
+            <tr><td>Rezoning / legal / entitlement</td><td>$2,400</td><td id="ct-rezone">$45,600</td><td style="color:var(--light);font-size:12px">AR2A → RM4 · council pre-engaged</td></tr>
+            <tr><td>Construction financing (12 mo @ 8%, 60% drawn)</td><td id="ct-fin-pu">$7,373</td><td id="ct-fin">$140,083</td><td style="color:var(--light);font-size:12px">Drops to $0 if self-funded</td></tr>
+            <tr><td>Contingency (5% on hard + infra)</td><td id="ct-cont-pu">$13,600</td><td id="ct-cont">$258,400</td><td style="color:var(--light);font-size:12px">Standard construction contingency</td></tr>
+            <tr><td>HOA setup &amp; funded reserve</td><td>$2,400</td><td id="ct-hoa">$45,600</td><td style="color:var(--light);font-size:12px">12-month operating reserve</td></tr>
+            <tr class="tr-tot"><td>Total project cost (all-in)</td><td id="ct-total-pu">$313,173</td><td id="ct-total">$5,946,483</td><td></td></tr>
+          </tbody>
+        </table>
+        <p class="tp-note">Hard construction and contingency update when you change unit count or sqft in the Decision Engine. Soft costs (arch, permits, rezone, HOA) scale with unit count. If owner self-funds, interest line drops to zero, saving ~$140K.</p>
+        <hr class="div">
+        <div class="tp-ttl">Cost composition</div>
+        <div class="g3" style="margin-bottom:18px">
+          <div class="sc"><div class="sc-l">Hard costs</div><div class="sc-v" id="ct-hpct">81.7%</div><div class="sc-s" id="ct-hamt">$4.86M of $5.95M</div></div>
+          <div class="sc"><div class="sc-l">Soft costs</div><div class="sc-v" id="ct-spct">18.3%</div><div class="sc-s" id="ct-samt">$1.08M — well-controlled</div></div>
+          <div class="sc"><div class="sc-l">All-in cost / sqft</div><div class="sc-v" id="ct-eff">$195</div><div class="sc-s">vs. $160 hard cost only</div></div>
+        </div>
+        <div class="chart-wrap" style="height:230px"><canvas id="costChart"></canvas></div>
+      </div>
+
+      <!-- SALES & HOLD -->
+      <div id="tp-sales" class="tpanel">
+        <div class="tp-ttl">Default strategy — hold all 19 units</div>
+        <div class="callout" style="margin-top:0">
+          <strong>The owner's preferred scenario: own the entire neighborhood.</strong>
+          <p>With land at near-zero cost and a builder locked at $160/sqft, the project is funded through a construction loan, proceeds from selling weaker existing portfolio properties, or a combination. All units are retained free-and-clear as a brand-new rental community — eventually replacing the aging existing portfolio entirely.</p>
+        </div>
+        <div class="tp-ttl">Break-even analysis — how selling units changes the income picture</div>
+        <table class="dt" style="margin-bottom:14px">
+          <thead><tr><th>Scenario</th><th>Sold</th><th>Held</th><th>Monthly gross</th><th>vs. $25K</th><th>Net from sales</th><th>Still to fund</th></tr></thead>
+          <tbody>
+            <tr class="tr-sub"><td>Full hold (preferred)</td><td>0</td><td>19</td><td class="vg">$41,800</td><td class="vg">+$16,800</td><td>$0</td><td class="va">$5.95M</td></tr>
+            <tr><td>Sell 3, hold 16</td><td>3</td><td>16</td><td>$35,200</td><td class="vg">+$10,200</td><td>$1.26M</td><td class="va">$4.69M</td></tr>
+            <tr><td>Sell 6, hold 13</td><td>6</td><td>13</td><td>$28,600</td><td class="vg">+$3,600</td><td>$2.52M</td><td class="va">$3.43M</td></tr>
+            <tr><td>Income break-even (≥$25K/mo)</td><td>7</td><td>12</td><td>$26,400</td><td class="vg">+$1,400</td><td>$2.94M</td><td class="va">$3.01M</td></tr>
+            <tr><td>Sell 10, hold 9</td><td>10</td><td>9</td><td>$19,800</td><td class="vr">–$5,200</td><td>$4.20M</td><td class="va">$1.75M</td></tr>
+            <tr><td>Construction cost recovery</td><td>14</td><td>5</td><td>$11,000</td><td class="vr">–$14,000</td><td>$5.88M</td><td class="vg">~$0</td></tr>
+            <tr><td>Sell all 19</td><td>19</td><td>0</td><td>$0</td><td class="vr">–$25,000</td><td>$7.98M</td><td class="vg">+$2.03M profit</td></tr>
+          </tbody>
+        </table>
+        <p class="tp-note">At $2,200/mo avg rent. Selling 7 units still clears the $25K/mo income target while leaving 12 units as rentals. Use the Decision Engine sliders to model any price or rent assumption.</p>
+        <hr class="div">
+        <div class="tp-ttl">Full hold — how to fund the $5.95M without selling units</div>
+        <div class="hs-grid">
+          <div class="hsc hold">
+            <div class="badge b-grn">19 units — all held</div>
+            <div class="hsc-title">Rental portfolio outcome</div>
+            <div class="hsc-sub">All units retained · funded by loan or existing portfolio sales</div>
+            <div class="hr-row"><span class="hr-l">Blended avg rent</span><span class="hr-v g">$2,200/mo</span></div>
+            <div class="hr-row"><span class="hr-l">Gross monthly income</span><span class="hr-v g">$41,800</span></div>
+            <div class="hr-row"><span class="hr-l">Gross annual income</span><span class="hr-v g">$501,600</span></div>
+            <div class="hr-row"><span class="hr-l">NOI (55.8% margin)</span><span class="hr-v g">$279,893/yr</span></div>
+            <div class="hr-row"><span class="hr-l">Portfolio value @ 6% cap</span><span class="hr-v g">$4,664,883</span></div>
+            <div class="hr-row"><span class="hr-l">Equity multiple on land</span><span class="hr-v g">13.3× ($350K → $4.66M)</span></div>
+          </div>
+          <div class="hsc">
+            <div class="badge b-gold">Funding paths</div>
+            <div class="hsc-title">Three ways to fund the full hold</div>
+            <div class="hsc-sub">Can be used individually or combined</div>
+            <div class="hr-row"><span class="hr-l">Construction loan (8%, 60% drawn)</span><span class="hr-v">~$3.6M drawn</span></div>
+            <div class="hr-row"><span class="hr-l">Sell weakest existing rentals (10–12)</span><span class="hr-v">$2M–$4M potential</span></div>
+            <div class="hr-row"><span class="hr-l">Cash from existing portfolio NOI</span><span class="hr-v">~$160K–$200K/yr</span></div>
+            <div class="hr-row"><span class="hr-l">Total to fund</span><span class="hr-v">~$5.95M</span></div>
+            <div class="hr-row"><span class="hr-l">Cash-on-cash (zero basis on land)</span><span class="hr-v g">Infinite</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASH FLOW -->
+      <div id="tp-cashflow" class="tpanel">
+        <div class="tp-ttl">Construction cash flow — 30-month path (19 units, all held)</div>
+        <table class="dt" style="margin-bottom:14px">
+          <thead><tr><th>Period</th><th>Activity</th><th>Cash out</th><th>Cash in</th><th>Net</th><th>Cumulative</th></tr></thead>
+          <tbody>
+            <tr><td>Months 1–6</td><td>Entitlement, rezone, engineering, HOA outreach</td><td>($264,000)</td><td>—</td><td class="vr">($264,000)</td><td class="vr">($264,000)</td></tr>
+            <tr><td>Months 7–12</td><td>Site prep, infrastructure, Phase 1 starts (9 units)</td><td>($1,620,000)</td><td>—</td><td class="vr">($1,620,000)</td><td class="vr">($1,884,000)</td></tr>
+            <tr><td>Months 13–18</td><td>Phase 1 completes · Phase 2 starts (10 units) · pre-leasing</td><td>($2,560,000)</td><td>—</td><td class="vr">($2,560,000)</td><td class="vr">($4,444,000)</td></tr>
+            <tr><td>Months 19–24</td><td>Phase 2 completes · lease-up · income starts</td><td>($1,282,483)</td><td>$396,000</td><td class="vr">($886,483)</td><td class="vr">($5,330,483)</td></tr>
+            <tr><td>Months 25–30</td><td>Full occupancy · NOI services construction loan</td><td>($200,000)</td><td>$501,600</td><td class="vg">$301,600</td><td class="vr">($5,028,883)</td></tr>
+            <tr><td>Year 3+</td><td>Fully stabilized · $280K NOI/yr · steady loan paydown</td><td>—</td><td>$279,893/yr</td><td class="vg">$279,893/yr</td><td class="vg">Paydown continues</td></tr>
+          </tbody>
+        </table>
+        <p class="tp-note">Full hold requires a construction loan (~$5.95M) or equity from selling existing portfolio properties. At $280K NOI/yr, a $3M residual loan balance pays off in approximately 11 years from rental income alone — faster if existing property sales inject additional capital.</p>
+        <div class="chart-wrap" style="height:240px;margin-top:22px"><canvas id="cfChart"></canvas></div>
+        <hr class="div">
+        <div class="tp-ttl">Existing portfolio context — the funding bridge</div>
+        <div class="g3">
+          <div class="sc"><div class="sc-l">Existing ~25 rentals gross/mo</div><div class="sc-v">$27.5–30K</div><div class="sc-s">Current income, some underrented</div></div>
+          <div class="sc"><div class="sc-l">Estimated portfolio value</div><div class="sc-v">$7M–10M</div><div class="sc-s">25 paid-off Antioch properties</div></div>
+          <div class="sc gold"><div class="sc-l">Rotation play</div><div class="sc-v">Sell 10–12</div><div class="sc-s">Aging units fund the new build</div></div>
+        </div>
+      </div>
+
+      <!-- RENTAL INCOME -->
+      <div id="tp-rental" class="tpanel">
+        <div class="tp-ttl">Stabilized rental income — 19 units held, Year 1</div>
+        <table class="dt" style="margin-bottom:14px">
+          <thead><tr><th>Line item</th><th>Per unit / mo</th><th>Annual total</th><th>% of gross</th></tr></thead>
+          <tbody>
+            <tr><td>Gross potential rent (19 units @ $2,200)</td><td>$2,200</td><td>$501,600</td><td>100%</td></tr>
+            <tr><td>Vacancy allowance (5%)</td><td>($110)</td><td>($25,080)</td><td>5.0%</td></tr>
+            <tr><td>Effective gross income</td><td>$2,090</td><td>$476,520</td><td>95.0%</td></tr>
+            <tr><td>Property management (8%)</td><td>($167)</td><td>($38,122)</td><td>7.6%</td></tr>
+            <tr><td>Property taxes (~$4,500/unit/yr)</td><td>($375)</td><td>($85,500)</td><td>17.0%</td></tr>
+            <tr><td>Insurance (~$1,200/unit/yr)</td><td>($100)</td><td>($22,800)</td><td>4.5%</td></tr>
+            <tr><td>HOA dues on held units (~$150/mo)</td><td>($150)</td><td>($34,200)</td><td>6.8%</td></tr>
+            <tr><td>Maintenance reserve ($75/unit/mo)</td><td>($75)</td><td>($17,100)</td><td>3.4%</td></tr>
+            <tr class="tr-sub"><td>Net operating income</td><td>$1,223</td><td>$278,798</td><td>55.6%</td></tr>
+            <tr class="tr-tot"><td>Cash-on-cash return (zero land basis)</td><td></td><td class="vg">$278,798/yr</td><td class="vg">∞</td></tr>
+          </tbody>
+        </table>
+        <p class="tp-note">At $2,200/mo avg the $41,800/mo gross income is $16,800 above the $25K break-even. Even at $1,800/mo avg the project generates $34,200/mo — still $9,200 above target. New build units have lower maintenance burden than the existing aging portfolio, improving effective NOI margin over time.</p>
+        <hr class="div">
+        <div class="tp-ttl">Rent sensitivity — gross monthly income at different rates</div>
+        <table class="dt">
+          <thead><tr><th>Avg rent / unit</th><th>19 units gross / mo</th><th>vs. $25K target</th><th>Annual NOI est.</th><th>Portfolio value @ 6%</th></tr></thead>
+          <tbody>
+            <tr><td>$1,600/mo (floor)</td><td>$30,400</td><td class="vg">+$5,400</td><td>$203,555</td><td>$3,392,583</td></tr>
+            <tr><td>$1,800/mo (conservative)</td><td>$34,200</td><td class="vg">+$9,200</td><td>$229,007</td><td>$3,816,783</td></tr>
+            <tr><td>$2,000/mo</td><td>$38,000</td><td class="vg">+$13,000</td><td>$254,460</td><td>$4,241,000</td></tr>
+            <tr class="tr-sub"><td>$2,200/mo (base case)</td><td>$41,800</td><td class="vg">+$16,800</td><td>$279,912</td><td>$4,665,200</td></tr>
+            <tr><td>$2,400/mo</td><td>$45,600</td><td class="vg">+$20,600</td><td>$305,365</td><td>$5,089,417</td></tr>
+            <tr><td>$2,600/mo (Burkitt Ridge ceiling)</td><td>$49,400</td><td class="vg">+$24,400</td><td>$330,817</td><td>$5,513,617</td></tr>
+            <tr><td>Break-even only ($1,316/mo)</td><td>$25,000</td><td>$0</td><td>$167,400</td><td>$2,790,000</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- TIMELINE -->
+      <div id="tp-timeline" class="tpanel">
+        <div class="tp-ttl">30-month development path</div>
+        <div class="tl">
+          <div class="tl-spine"></div>
+          <div class="tl-phase">Phase 0 — Entitlement (Months 1–6 · underway)</div>
+          <div class="tl-item"><div class="tl-dot on"></div><div class="tl-h">Month 1–2 · HOA engagement with Barnes Cove</div><div class="tl-b">The council member for this district is an HOA member of Barnes Cove — the neighborhood directly behind the site. Approach the board directly for a support letter. A prior developer had HOA discussions about connecting Sunnywood Dr to Barnes Rd and making these properties part of their HOA. This is the single highest-leverage action available right now and a direct rezone accelerant.</div></div>
+          <div class="tl-item"><div class="tl-dot on"></div><div class="tl-h">Month 2–4 · Rezone application filing (AR2A → RM4)</div><div class="tl-b">Crunk Engineering (Alex Mollica, EI) prepares site plan and documents. Council member pre-engaged and optimistic. Submit to Metro Planning with extra detail on infrastructure and HOA integration per council feedback.</div></div>
+          <div class="tl-item"><div class="tl-dot on"></div><div class="tl-h">Month 4–6 · Planning Commission hearing &amp; approval</div><div class="tl-b">Target approval. Council member support + neighboring HOA backing creates a strong political case. Address any conditions (traffic study, stormwater, density). RM4 allows the unit count and height needed for the project.</div></div>
+          <div class="tl-phase">Phase 1 — Site &amp; Infrastructure (Months 7–12)</div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-h">Month 7–8 · Permits, financing, builder contracts</div><div class="tl-b">Pull building permits. Finalize construction loan or decide on existing portfolio sales to fund. Execute GC agreement at $160/sqft. Architect delivers construction drawings. Determine unit count (19 default, up to 25).</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-h">Month 8–11 · Site clearing, grading, utilities</div><div class="tl-b">Sunnywood Dr stub connection engineered and permitted with Metro. Stormwater, water, sewer rough-in. Road base installed. Amenity zones staked.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-h">Month 11–12 · Phase 1 foundations begin (9 units)</div><div class="tl-b">Start southern cluster — furthest from Barnes Rd, most private. Allows framing while remaining infrastructure completes. Pre-leasing materials begin production.</div></div>
+          <div class="tl-phase">Phase 2 — Construction (Months 12–24)</div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-h">Month 12–18 · Phase 1 framing through CO</div><div class="tl-b">9 units reach completion. Pre-leasing launches. Project website live. First lease applications expected before certificates of occupancy are issued.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-h">Month 14–22 · Phase 2 construction (10 units)</div><div class="tl-b">Remaining 10 units begin as Phase 1 nears completion. Overlapping phases maximize crew efficiency and compress the timeline.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-h">Month 18–22 · Phase 1 lease-up</div><div class="tl-b">First 9 units leased at $2,200/mo = $19,800/month income beginning. Target full Phase 1 occupancy within 60 days of CO. Income begins servicing construction loan.</div></div>
+          <div class="tl-phase">Phase 3 — Stabilization (Months 24–30)</div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-h">Month 22–26 · All units delivered and leased</div><div class="tl-b">All 19 units occupied. HOA operational. Full $41,800/mo gross income running — $16,800 above the $25K break-even target. Construction loan serviced from operations.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-h">Month 30 · Project fully stabilized</div><div class="tl-b">Community complete. $279K+ NOI/year. Owner holds a $4.66M+ asset built from a $350K land purchase. Long-term plan: rotate aging existing portfolio properties into this new community as they are sold.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section class="section">
+  <div class="container">
+    <div class="sec-eye">Risk factors</div>
+    <h2 class="sec-h">What could move<br>the <em>numbers</em></h2>
+    <p class="sec-p">Three variables carry the most weight in the full-hold scenario. The model has meaningful cushion in all three.</p>
+    <div class="g3">
+      <div class="sc">
+        <div class="badge b-amb">Highest impact</div>
+        <div class="sc-l">Rezone timeline</div>
+        <div class="sc-v" style="font-size:18px;margin-bottom:8px">+3–6 months</div>
+        <p style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--muted);line-height:1.6">If Metro Planning takes 9 months instead of 6, the project slides but economics don't change. Barnes Cove HOA support and council member pre-engagement are genuine accelerants. Start HOA outreach in Month 1.</p>
+      </div>
+      <div class="sc">
+        <div class="badge b-amb">Monitor</div>
+        <div class="sc-l">Rent market softening</div>
+        <div class="sc-v" style="font-size:18px;margin-bottom:8px">–$200/unit</div>
+        <p style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--muted);line-height:1.6">If avg rent drops $200 to $2,000/mo, gross falls from $41,800 to $38,000/mo — still $13,000 above the $25K break-even. Even at $1,600/mo the project clears $25K. Substantial cushion built in.</p>
+      </div>
+      <div class="sc">
+        <div class="badge b-grn">Well-managed</div>
+        <div class="sc-l">Build cost overrun</div>
+        <div class="sc-v" style="font-size:18px;margin-bottom:8px">5% contingency</div>
+        <p style="font-family:'Helvetica Neue',sans-serif;font-size:13px;color:var(--muted);line-height:1.6">$258K contingency in the stack. If build cost rises to $175/sqft, total cost increases ~$285K — manageable. Unlike a for-sale project, cost overruns don't shrink profit margins; they increase the funding requirement slightly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="background:var(--navy);padding:56px 0">
+  <div class="container" style="text-align:center">
+    <div class="sec-eye" style="color:var(--gold)">Next steps</div>
+    <h2 class="sec-h" style="color:#fff;margin-bottom:14px">Ready to move<br><em>this forward?</em></h2>
+    <p style="font-family:'Helvetica Neue',sans-serif;font-size:14px;color:rgba(255,255,255,.45);max-width:500px;margin:0 auto 32px;line-height:1.7">The entitlement process starts with the Barnes Cove HOA outreach. That conversation — facilitated by the council member connection — is the single highest-leverage action available right now.</p>
+    <a href="https://the-jason-kaczmarski-team-springfield-tn.remax.com/ask/9539cc58d5c28bd9c77d6755120798e0" style="display:inline-block;background:var(--gold);color:var(--navy);font-family:'Helvetica Neue',sans-serif;font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;padding:13px 30px;border-radius:2px;text-decoration:none">Talk to Jason →</a>
+    <p style="font-family:'Helvetica Neue',sans-serif;font-size:11px;color:rgba(255,255,255,.2);margin-top:14px">Free consultation · No obligation · Responds same day</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div>Jason Kaczmarski &nbsp;·&nbsp; RE/MAX 1st Choice &nbsp;·&nbsp; <a href="tel:6155877888">615-587-7888</a></div>
+  <div style="margin-top:6px">Data sourced from Realtracs MLS and public records. All projections are estimates based on historical market trends and are not guaranteed. This report does not constitute financial, tax, or investment advice. © 2026 Realtracs, Inc.</div>
+</footer>
+
+<script>
+const SOFT_FIXED_PU = 37800; // amenities + arch + permits + rezone + HOA (per unit)
+const INFRA_PU = 16000;
+const FIN_RATE = 0.08, FIN_DRAW = 0.60;
+const CONT = 0.05;
+const COMM = 0.06;
+const NOI_M = 0.558;
+const CAP = 0.06;
+const BE = 25000;
+const LAND = 350000;
+
+function fmtD(n) {
+  n = Math.round(n);
+  const neg = n < 0, abs = Math.abs(n);
+  const sign = neg ? '-' : '';
+  if (abs >= 1000000) return sign + '$' + (abs/1000000).toFixed(2) + 'M';
+  if (abs >= 10000)   return sign + '$' + (abs/1000).toFixed(1) + 'K';
+  return sign + '$' + abs.toLocaleString();
+}
+function fmtC(n) { return '$' + Math.round(n).toLocaleString(); }
+function set(id, v) { const e = document.getElementById(id); if(e) e.textContent = v; }
+function setHtml(id, v) { const e = document.getElementById(id); if(e) e.innerHTML = v; }
+function setColor(id, cls) { const e = document.getElementById(id); if(e) { e.className = 'ec-v ' + cls; } }
+
+function calc() {
+  const units = +document.getElementById('e-units').value;
+  const sqft  = +document.getElementById('e-sqft').value;
+  const build = +document.getElementById('e-build').value;
+  const sell  = Math.min(+document.getElementById('e-sell').value, units);
+  const price = +document.getElementById('e-price').value;
+  const rent  = +document.getElementById('e-rent').value;
+  const hold  = units - sell;
+
+  // clamp sell max
+  document.getElementById('e-sell').max = units;
+
+  // slider labels
+  set('ev-units', units + ' units');
+  set('ev-sqft',  sqft.toLocaleString() + ' sqft');
+  set('ev-build', '$' + build + ' / sqft');
+  set('ev-sell',  sell + ' sold · ' + hold + ' held');
+  set('ev-price', '$' + Math.round(price/1000) + 'K');
+  set('ev-rent',  '$' + rent.toLocaleString() + ' / mo');
+
+  // costs
+  const hardPU  = build * sqft;
+  const hard    = hardPU * units;
+  const infra   = INFRA_PU * units;
+  const softPU  = SOFT_FIXED_PU;
+  const soft    = softPU * units;
+  const finAmt  = (hard + infra) * FIN_DRAW * FIN_RATE;
+  const cont    = (hard + infra) * CONT;
+  const total   = hard + infra + soft + finAmt + cont;
+
+  // sales
+  const grossSales = sell * price;
+  const netSales   = grossSales * (1 - COMM);
+  const gap        = Math.max(0, total - netSales);
+  const surplus    = netSales - total;
+
+  // rental
+  const grossMo  = hold * rent;
+  const grossAnn = grossMo * 12;
+  const noi      = grossAnn * NOI_M;
+  const portVal  = noi / CAP;
+  const wealth   = portVal + Math.max(0, surplus);
+  const multiple = (portVal / LAND).toFixed(1);
+  const vsBe     = grossMo - BE;
+
+  // ── ENGINE ──
+  set('er-held',  hold);
+  set('er-gross', fmtC(grossMo));
+  set('er-vbe',   (vsBe >= 0 ? '+' : '') + fmtC(vsBe));
+  set('er-ann',   fmtD(grossAnn));
+  set('er-noi',   fmtD(noi));
+  set('er-cost',  fmtD(total));
+  set('er-sales', fmtD(netSales));
+  set('er-gap',   gap > 0 ? fmtD(gap) : 'Fully funded');
+  set('er-pv',    fmtD(portVal));
+  set('er-wealth',fmtD(wealth));
+  set('er-mult',  multiple + '×');
+  set('er-hcpu',  fmtD(hardPU));
+
+  setColor('er-vbe',   vsBe >= 0 ? 'gold' : 'red');
+  const gapEl = document.getElementById('er-gap');
+  if (gapEl) gapEl.className = 'ec-v ' + (gap <= 0 ? 'grn' : 'amb');
+
+  // break-even bar
+  const maxGross = units * rent;
+  const fillPct  = maxGross > 0 ? Math.min(grossMo / maxGross, 1) * 100 : 0;
+  const bePct    = maxGross > 0 ? Math.min(BE / maxGross, 1) * 100 : 50;
+  const fillEl   = document.getElementById('be-fill');
+  const tlineEl  = document.getElementById('be-tline');
+  if (fillEl) { fillEl.style.width = fillPct + '%'; fillEl.style.background = grossMo >= BE ? '#5ec98a' : '#e8b84b'; }
+  if (tlineEl) tlineEl.style.left = bePct + '%';
+  set('be-max', fmtC(maxGross) + '/mo');
+
+  const bsEl = document.getElementById('be-status');
+  if (bsEl) {
+    if (hold === 0) { bsEl.textContent = 'No units held — rental income is $0.'; bsEl.style.color = 'rgba(255,255,255,0.3)'; }
+    else if (grossMo >= BE) { bsEl.textContent = fmtC(grossMo) + '/mo gross — ' + fmtC(vsBe) + ' above the $25K break-even target.'; bsEl.style.color = '#5ec98a'; }
+    else { bsEl.textContent = fmtC(grossMo) + '/mo gross — ' + fmtC(Math.abs(vsBe)) + ' below the $25K break-even target.'; bsEl.style.color = '#e07070'; }
+  }
+
+  // hero stats
+  set('hs-units', units);
+  set('hs-held',  hold);
+  set('hs-gross', fmtC(grossMo) + '/mo');
+  set('hs-pv',    fmtD(portVal));
+
+  // cost table
+  set('ct-hard',    fmtC(hard));
+  set('ct-infra',   fmtC(infra));
+  set('ct-amen',    fmtC(4000 * units));
+  set('ct-arch',    fmtC(6000 * units));
+  set('ct-permits', fmtC(5200 * units));
+  set('ct-rezone',  fmtC(2400 * units));
+  set('ct-fin-pu',  fmtC(finAmt / units));
+  set('ct-fin',     fmtC(finAmt));
+  set('ct-cont-pu', fmtC(cont / units));
+  set('ct-cont',    fmtC(cont));
+  set('ct-hoa',     fmtC(2400 * units));
+  set('ct-total-pu',fmtC(total / units));
+  set('ct-total',   fmtC(total));
+  const hpct = total > 0 ? (hard/total*100).toFixed(1) : '0';
+  const spct = total > 0 ? ((total-hard)/total*100).toFixed(1) : '0';
+  set('ct-hpct', hpct + '%');
+  set('ct-hamt', fmtD(hard) + ' of ' + fmtD(total));
+  set('ct-spct', spct + '%');
+  set('ct-samt', fmtD(total - hard) + ' — well-controlled');
+  set('ct-eff',  '$' + Math.round(total / (units * sqft)));
+
+  // verdict
+  let v = '';
+  if (hold === units) {
+    v = `<strong>Full hold — ${units} units at ${fmtC(rent)}/mo rent.</strong> Gross monthly income: ${fmtC(grossMo)} — ${fmtC(vsBe)} above the $25K break-even. NOI of ${fmtD(noi)}/yr produces a ${fmtD(portVal)} portfolio at zero land basis — a ${multiple}× equity multiple on the $350K land cost. Project requires ${fmtD(total)} in construction funding.`;
+  } else if (hold === 0) {
+    v = `<strong>Full sell — all ${units} units at ${fmtD(price)} average.</strong> Net proceeds: ${fmtD(netSales)}. ${surplus >= 0 ? 'Surplus of ' + fmtD(surplus) + ' after all costs.' : 'Shortfall of ' + fmtD(Math.abs(surplus)) + ' vs. project cost.'} No rental income — consider holding at least ${Math.ceil(BE/rent)} units to clear the $25K/mo break-even.`;
+  } else {
+    v = `<strong>Hybrid — sell ${sell}, hold ${hold}.</strong> Net from sales: ${fmtD(netSales)}. ${gap <= 0 ? 'Sales fully cover project cost.' : fmtD(gap) + ' still needs funding from loan or portfolio.'} Held units generate ${fmtC(grossMo)}/mo gross — ${grossMo >= BE ? fmtC(vsBe) + ' above' : fmtC(Math.abs(vsBe)) + ' below'} the $25K break-even. Portfolio value: ${fmtD(portVal)}.`;
+  }
+  setHtml('ev-text', v);
+}
+
+// TAB SWITCHING
+function showTab(id, btn) {
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('on'));
+  document.querySelectorAll('.tpanel').forEach(p => p.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('tp-' + id).classList.add('on');
+  if (id === 'costs') renderCostChart();
+  if (id === 'cashflow') renderCfChart();
+}
+
+// CHARTS
+let costInst = null;
+function renderCostChart() {
+  if (costInst) return;
+  const ctx = document.getElementById('costChart').getContext('2d');
+  costInst = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Construction', 'Site / infra', 'Soft costs', 'Financing', 'Contingency'],
+      datasets: [{ data: [4864000, 304000, 718200, 140083, 258400], backgroundColor: ['#1a2332','#c9a84c','#5a6478','#8a94a6','#b0b8c8'], borderRadius: 2 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+      scales: { y: { ticks: { callback: v => '$' + (v/1000).toFixed(0) + 'K', font: { size: 11 } }, grid: { color: '#e0dbd0' } }, x: { grid: { display: false }, ticks: { font: { size: 11 } } } } }
+  });
+}
+
+let cfInst = null;
+function renderCfChart() {
+  if (cfInst) return;
+  const ctx = document.getElementById('cfChart').getContext('2d');
+  cfInst = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: ['Mo 1–6','Mo 7–12','Mo 13–18','Mo 19–24','Mo 25–30','Yr 3+'],
+      datasets: [{ label: 'Cumulative cash position ($K)', data: [-264,-1884,-4444,-5330,-5029,-4749],
+        borderColor: '#c9a84c', backgroundColor: 'rgba(201,168,76,0.07)', fill: true, tension: 0.35,
+        pointBackgroundColor: '#c9a84c', borderWidth: 2, pointRadius: 4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => '$' + ctx.raw.toLocaleString() + 'K' } } },
+      scales: { y: { ticks: { callback: v => '$' + v.toLocaleString() + 'K', font: { size: 11 } }, grid: { color: '#e0dbd0' } }, x: { grid: { display: false }, ticks: { font: { size: 11 } } } } }
+  });
+}
+
+// INIT
+['e-units','e-sqft','e-build','e-sell','e-price','e-rent'].forEach(id =>
+  document.getElementById(id).addEventListener('input', calc)
+);
+calc();
+</script>
+</body>
+</html>
