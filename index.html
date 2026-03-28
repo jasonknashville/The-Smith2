@@ -266,57 +266,68 @@ hr.div{border:none;border-top:.5px solid var(--border);margin:22px 0}
   <div class="container">
     <div class="sec-eye">Phased build strategy</div>
     <h2 class="sec-h">Sell a few, build a few —<br><em>self-funding growth</em></h2>
-    <p class="sec-p">The owner's preferred approach: sell aging existing rentals in small batches to fund each construction phase. This avoids a large construction loan, preserves cash flow throughout, and lets the portfolio rotate from old to new over time. Numbers below use current slider values and update automatically.</p>
+    <p class="sec-p">The owner's preferred approach: sell aging existing rentals in small batches to fund each construction phase. Adjust the sliders below to model how quickly to rotate the portfolio. Every number — income trajectory, phase costs, end-state portfolio — updates instantly.</p>
 
     <div class="callout" style="margin-bottom:28px">
       <strong>The rotation logic.</strong>
-      <p>The existing portfolio of ~25 paid-off Antioch rentals is worth an estimated $7M–$10M and grosses $27.5–$30K/mo — but many are aging, some underrented, and several need capital. Rather than carrying all of them into perpetuity, selectively selling the weakest 2–4 per year funds each Barnes Rd construction phase while the new units — brand new, higher rent, lower maintenance — gradually replace them. The income crossover point: selling 6–8 old units (avg $300K) and replacing them with 6–8 new Barnes Rd units at $2,500/mo actually increases monthly income.</p>
+      <p>The existing ~23 paid-off Antioch rentals gross $27.5–$30K/mo — but many are aging, some underrented, and several need capital. Selling the weakest 2–4 per year funds each Barnes Rd construction phase while new units — brand new, higher rent, lower maintenance — gradually replace them. Each door rotated from $1,200/mo old to $2,500/mo new is a structural income gain of $1,300/mo per unit, forever. The full rotation endpoint is fully customizable below.</p>
     </div>
 
-    <div class="phase-grid">
-      <div class="phase-card p1">
-        <div class="phase-num">Phase 1</div>
-        <div class="phase-title">Sell 3–4 existing · Build 6–7 new</div>
-        <div class="phase-row"><span class="pr-l">Existing sold (avg $300K)</span><span class="pr-v">~$900K–$1.2M</span></div>
-        <div class="phase-row"><span class="pr-l">Phase 1 build cost (7 units)</span><span class="pr-v" id="ph1-cost">~$2.19M</span></div>
-        <div class="phase-row"><span class="pr-l">Gap (construction loan)</span><span class="pr-v" id="ph1-gap">~$990K–$1.29M</span></div>
-        <div class="phase-row"><span class="pr-l">New income added</span><span class="pr-v g" id="ph1-inc">+$17,500/mo</span></div>
-        <div class="phase-row"><span class="pr-l">Lost from sold rentals</span><span class="pr-v">–$3,600/mo est.</span></div>
-        <div class="phase-row"><span class="pr-l">Net income change</span><span class="pr-v g" id="ph1-net">+$13,900/mo</span></div>
+    <!-- ROTATION SLIDERS -->
+    <div class="eng" style="margin-bottom:28px">
+      <div class="eng-hdr">
+        <h3>Portfolio rotation model</h3>
+        <p>These sliders control the phased build strategy. Main sliders above control unit count, size, build cost, and rent.</p>
       </div>
-      <div class="phase-card p2">
-        <div class="phase-num">Phase 2</div>
-        <div class="phase-title">Sell 3–4 more · Build 6–7 more</div>
-        <div class="phase-row"><span class="pr-l">Existing sold (avg $300K)</span><span class="pr-v">~$900K–$1.2M</span></div>
-        <div class="phase-row"><span class="pr-l">Phase 2 build cost (6 units)</span><span class="pr-v" id="ph2-cost">~$1.88M</span></div>
-        <div class="phase-row"><span class="pr-l">Gap (construction loan)</span><span class="pr-v" id="ph2-gap">~$680K–$980K</span></div>
-        <div class="phase-row"><span class="pr-l">New income added</span><span class="pr-v g" id="ph2-inc">+$15,000/mo</span></div>
-        <div class="phase-row"><span class="pr-l">Lost from sold rentals</span><span class="pr-v">–$3,600/mo est.</span></div>
-        <div class="phase-row"><span class="pr-l">Net income change</span><span class="pr-v g" id="ph2-net">+$11,400/mo</span></div>
+      <div class="eng-sliders">
+        <div class="sl-row">
+          <span class="sl-lbl">Existing rentals to start</span>
+          <input type="range" id="r-exist" min="15" max="35" step="1" value="23">
+          <span class="sl-val" id="rv-exist">25 units</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Existing avg rent / mo</span>
+          <input type="range" id="r-old-rent" min="800" max="2000" step="50" value="1200">
+          <span class="sl-val" id="rv-old-rent">$1,200 / mo</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Existing sold per phase</span>
+          <input type="range" id="r-sell-per" min="1" max="8" step="1" value="3">
+          <span class="sl-val" id="rv-sell-per">3 per phase</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Avg sale price (existing)</span>
+          <input type="range" id="r-old-price" min="150000" max="500000" step="10000" value="300000">
+          <span class="sl-val" id="rv-old-price">$300K avg</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Existing units to keep long-term</span>
+          <input type="range" id="r-keep" min="0" max="23" step="1" value="0">
+          <span class="sl-val" id="rv-keep">0 — full rotation</span>
+        </div>
       </div>
-      <div class="phase-card p3">
-        <div class="phase-num">Phase 3</div>
-        <div class="phase-title">Sell last few · Complete final units</div>
-        <div class="phase-row"><span class="pr-l">Existing sold (avg $300K)</span><span class="pr-v">~$600K–$900K</span></div>
-        <div class="phase-row"><span class="pr-l">Phase 3 build cost (remaining)</span><span class="pr-v" id="ph3-cost">~$1.88M</span></div>
-        <div class="phase-row"><span class="pr-l">Gap (residual loan)</span><span class="pr-v" id="ph3-gap">~$980K–$1.28M</span></div>
-        <div class="phase-row"><span class="pr-l">New income added</span><span class="pr-v g" id="ph3-inc">+$15,000/mo</span></div>
-        <div class="phase-row"><span class="pr-l">Lost from sold rentals</span><span class="pr-v">–$2,400/mo est.</span></div>
-        <div class="phase-row"><span class="pr-l">Net income change</span><span class="pr-v g" id="ph3-net">+$12,600/mo</span></div>
+      <!-- ROTATION SUMMARY CARDS -->
+      <div class="eng-grid" style="grid-template-columns:repeat(4,1fr)">
+        <div class="ec"><div class="ec-l">Units to sell from existing</div><div class="ec-v gold" id="rr-tosell">25</div><div class="ec-s">to reach target keep</div></div>
+        <div class="ec"><div class="ec-l">Total sale proceeds</div><div class="ec-v" id="rr-proceeds">$7.50M</div><div class="ec-s">existing portfolio sales</div></div>
+        <div class="ec acc"><div class="ec-l">Covers project cost?</div><div class="ec-v gold" id="rr-covers">Yes — fully</div><div class="ec-s" id="rr-covers-s">$1.55M surplus</div></div>
+        <div class="ec"><div class="ec-l">Income lost from sales</div><div class="ec-v" id="rr-lost">$30,000/mo</div><div class="ec-s">existing portfolio closed</div></div>
+        <div class="ec pos"><div class="ec-l">Barnes Rd income gained</div><div class="ec-v grn" id="rr-gained">$47,500/mo</div><div class="ec-s">all new units at target rent</div></div>
+        <div class="ec pos"><div class="ec-l">Net income change</div><div class="ec-v grn" id="rr-net">+$17,500/mo</div><div class="ec-s">vs. today's gross</div></div>
+        <div class="ec acc"><div class="ec-l">End-state gross / mo</div><div class="ec-v gold" id="rr-endstate">$47,500/mo</div><div class="ec-s">kept existing + all Barnes Rd</div></div>
+        <div class="ec"><div class="ec-l">vs. $25K break-even</div><div class="ec-v grn" id="rr-vbe">+$22,500</div><div class="ec-s">at full rotation</div></div>
+      </div>
+      <div class="eng-verdict">
+        <div class="ev" id="rv-verdict">Loading rotation model…</div>
       </div>
     </div>
 
-    <div class="tp-ttl" style="margin-bottom:14px">Income trajectory — existing portfolio + Barnes Rd phased build-out</div>
-    <table class="dt" style="margin-bottom:10px">
-      <thead><tr><th>Stage</th><th>Existing rentals</th><th>Barnes Rd units</th><th>Combined gross/mo</th><th>vs. $25K target</th><th>Notes</th></tr></thead>
-      <tbody>
-        <tr><td>Today (baseline)</td><td>~25 units</td><td>0</td><td>$27,500–$30,000</td><td class="vg">+$2,500–$5,000</td><td style="color:var(--muted);font-size:12px">Some underrented, aging</td></tr>
-        <tr><td>After Phase 1 (sell 4, build 7)</td><td>~21 units</td><td>7</td><td id="inc-p1">$34,900–$37,400</td><td class="vg" id="inc-p1-vs">+$9,900–$12,400</td><td style="color:var(--muted);font-size:12px">Income rises despite selling 4</td></tr>
-        <tr><td>After Phase 2 (sell 4 more, build 6)</td><td>~17 units</td><td>13</td><td id="inc-p2">$46,300–$48,800</td><td class="vg" id="inc-p2-vs">+$21,300–$23,800</td><td style="color:var(--muted);font-size:12px">New units outperform sold ones</td></tr>
-        <tr class="tr-sub"><td>After Phase 3 — fully stabilized</td><td>~14 units</td><td>19</td><td id="inc-p3">$60,300–$62,800</td><td class="vg" id="inc-p3-vs">+$35,300–$37,800</td><td style="color:var(--muted);font-size:12px">Full Barnes Rd + retained existing</td></tr>
-      </tbody>
+    <!-- INCOME TRAJECTORY TABLE (fully dynamic) -->
+    <div class="tp-ttl" style="margin-bottom:14px">Income trajectory — phase-by-phase, through full rotation <span class="reactive-badge">live</span></div>
+    <table class="dt" style="margin-bottom:10px" id="traj-table">
+      <!-- populated by JS -->
     </table>
-    <p style="font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--light);font-style:italic">Existing portfolio assumed at $1,200/mo avg (current underrented rate). Barnes Rd new units use current rent slider value. Sold rentals modeled at $1,200/mo avg lost income. Table updates with rent slider.</p>
+    <p style="font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--light);font-style:italic" id="traj-note">All values update with sliders. Math shown: (existing held × existing rent) + (Barnes Rd units built × new rent). Each phase builds one-third of total Barnes Rd units and sells the number set by "existing sold per phase."</p>
   </div>
 </section>
 
@@ -746,27 +757,8 @@ function calc() {
   rsRows.push('</tbody>');
   setH('rent-sens-table', rsRows.join(''));
 
-  /* ── PHASE CARDS ── */
-  const ph1u=7, ph2u=6, ph3u=units-ph1u-ph2u<0?0:units-ph1u-ph2u || 6;
-  const phCost = u => fmtD((hardPU*u)+(INFRA_PU*u)+((hardPU+INFRA_PU)*u*CONT)+(SOFT_PU/3*u)+(hardPU*u*FIN_DRAW*FIN_RATE));
-  set('ph1-cost', phCost(ph1u));
-  set('ph2-cost', phCost(ph2u));
-  set('ph3-cost', phCost(ph3u));
-  set('ph1-inc', '+'+fmtC(ph1u*rent)+'/mo');
-  set('ph2-inc', '+'+fmtC(ph2u*rent)+'/mo');
-  set('ph3-inc', '+'+fmtC(ph3u*rent)+'/mo');
-  set('ph1-net', '+'+fmtC(ph1u*rent-(4*OLD_RENT))+'/mo');
-  set('ph2-net', '+'+fmtC(ph2u*rent-(3*OLD_RENT))+'/mo');
-  set('ph3-net', '+'+fmtC(ph3u*rent-(2*OLD_RENT))+'/mo');
-
-  /* income trajectory table */
-  const p1gross = 21*OLD_RENT + 7*rent, p2gross = 17*OLD_RENT + 13*rent, p3gross = 14*OLD_RENT + units*rent;
-  set('inc-p1', fmtC(p1gross-2400)+'–'+fmtC(p1gross));
-  set('inc-p2', fmtC(p2gross-2400)+'–'+fmtC(p2gross));
-  set('inc-p3', fmtC(p3gross-2400)+'–'+fmtC(p3gross));
-  set('inc-p1-vs', '+'+ fmtC(p1gross-2400-BE)+'–+'+fmtC(p1gross-BE));
-  set('inc-p2-vs', '+'+ fmtC(p2gross-2400-BE)+'–+'+fmtC(p2gross-BE));
-  set('inc-p3-vs', '+'+ fmtC(p3gross-2400-BE)+'–+'+fmtC(p3gross-BE));
+  /* ── ROTATION MODEL ── */
+  calcRotation();
 
   /* cashflow tab phase numbers */
   const p1cost = (hardPU*7)+(INFRA_PU*7)+((hardPU+INFRA_PU)*7*CONT)+(SOFT_PU*7/3);
@@ -843,11 +835,165 @@ function renderCfChart() {
   });
 }
 
+/* ── ROTATION MODEL ── */
+function calcRotation() {
+  const exist    = +document.getElementById('r-exist').value;
+  const oldRent  = +document.getElementById('r-old-rent').value;
+  const sellPer  = +document.getElementById('r-sell-per').value;
+  const oldPrice = +document.getElementById('r-old-price').value;
+  const keep     = +document.getElementById('r-keep').value;
+  const newRent  = +document.getElementById('e-rent').value;
+  const newUnits = +document.getElementById('e-units').value;
+
+  // rotation slider labels
+  set('rv-exist',    exist + ' units');
+  set('rv-old-rent', '$' + oldRent.toLocaleString() + ' / mo');
+  set('rv-sell-per', sellPer + ' per phase');
+  set('rv-old-price','$' + Math.round(oldPrice/1000) + 'K avg');
+  set('rv-keep',     keep === 0 ? '0 — full rotation' : keep + ' units kept');
+
+  const toSell    = Math.max(0, exist - keep);
+  const proceeds  = toSell * oldPrice;
+  const lostInc   = toSell * oldRent;
+  const gainedInc = newUnits * newRent;
+  const keepInc   = keep * oldRent;
+  const endstate  = gainedInc + keepInc;
+  const todayGross= exist * oldRent;
+  const netChange = endstate - todayGross;
+  const vsBe      = endstate - BE;
+
+  // get project cost from main calc
+  const sqft  = +document.getElementById('e-sqft').value;
+  const build = +document.getElementById('e-build').value;
+  const hardPU= build * sqft;
+  const hard  = hardPU * newUnits;
+  const infra = INFRA_PU * newUnits;
+  const soft  = SOFT_PU * newUnits;
+  const finAmt= (hard + infra) * FIN_DRAW * FIN_RATE;
+  const cont  = (hard + infra) * CONT;
+  const total = hard + infra + soft + finAmt + cont;
+  const surplus = proceeds - total;
+
+  set('rr-tosell',  toSell);
+  set('rr-proceeds',fmtD(proceeds));
+  set('rr-lost',    fmtC(lostInc) + '/mo');
+  set('rr-gained',  fmtC(gainedInc) + '/mo');
+  set('rr-net',     (netChange>=0?'+':'')+fmtC(netChange)+'/mo');
+  set('rr-endstate',fmtC(endstate) + '/mo');
+  set('rr-vbe',     (vsBe>=0?'+':'')+fmtC(vsBe));
+
+  const coversEl = document.getElementById('rr-covers');
+  const coversSEl = document.getElementById('rr-covers-s');
+  if (proceeds >= total) {
+    if (coversEl) { coversEl.textContent = 'Yes — fully'; coversEl.className = 'ec-v grn'; }
+    if (coversSEl) coversSEl.textContent = fmtD(surplus) + ' surplus';
+  } else {
+    if (coversEl) { coversEl.textContent = 'Partial — ' + Math.round(proceeds/total*100) + '%'; coversEl.className = 'ec-v amb'; }
+    if (coversSEl) coversSEl.textContent = fmtD(Math.abs(surplus)) + ' still needed';
+  }
+  const vbeEl2 = document.getElementById('rr-vbe');
+  if (vbeEl2) vbeEl2.className = 'ec-v ' + (vsBe >= 0 ? 'grn' : 'red');
+
+  // Verdict
+  let rv = '';
+  if (keep === 0) {
+    rv = `<strong>Full rotation — sell all ${exist} existing, build all ${newUnits} Barnes Rd units.</strong> Sales generate ${fmtD(proceeds)} in proceeds — ${proceeds >= total ? 'enough to cover the ' + fmtD(total) + ' project cost with ' + fmtD(surplus) + ' to spare.' : fmtD(Math.abs(surplus)) + ' short of the ' + fmtD(total) + ' project cost — a construction loan covers the gap.'} End-state income: ${fmtC(endstate)}/mo — ${fmtC(vsBe)} above the $25K break-even.`;
+  } else {
+    rv = `<strong>Partial rotation — keep ${keep} existing, sell ${toSell}, build ${newUnits} Barnes Rd units.</strong> Sales generate ${fmtD(proceeds)}. End-state: ${keep} old units at ${fmtC(oldRent)}/mo + ${newUnits} new units at ${fmtC(newRent)}/mo = ${fmtC(endstate)}/mo gross — ${vsBe>=0?fmtC(vsBe)+' above':fmtC(Math.abs(vsBe))+' below'} the $25K break-even.`;
+  }
+  setH('rv-verdict', rv);
+
+  /* ── INCOME TRAJECTORY TABLE ── */
+  // Build phases dynamically based on newUnits and sellPer
+  const unitsPerPhase = Math.ceil(newUnits / 3);
+  const phases = [];
+  let existLeft = exist, brBuilt = 0, soldTotal = 0;
+
+  // Baseline
+  phases.push({ label: 'Today — baseline', existLeft, brBuilt: 0, soldTotal: 0, note: 'Current portfolio, some underrented' });
+
+  // Build as many phases as needed
+  let phaseNum = 1;
+  while (brBuilt < newUnits || soldTotal < toSell) {
+    const buildThis = Math.min(unitsPerPhase, newUnits - brBuilt);
+    const sellThis  = Math.min(sellPer, toSell - soldTotal);
+    if (buildThis === 0 && sellThis === 0) break;
+    brBuilt    += buildThis;
+    soldTotal  += sellThis;
+    existLeft  -= sellThis;
+    const phaseCost = buildThis > 0 ? (hardPU*buildThis)+(INFRA_PU*buildThis)+((hardPU+INFRA_PU)*buildThis*CONT)+(SOFT_PU*buildThis/3) : 0;
+    const phProceeds = sellThis * oldPrice;
+    phases.push({
+      label: 'After Phase ' + phaseNum,
+      existLeft: Math.max(existLeft, keep),
+      brBuilt,
+      soldTotal,
+      note: `Sell ${sellThis}, build ${buildThis} · Phase cost: ${fmtD(phaseCost)} · Proceeds: ${fmtD(phProceeds)}`,
+      buildThis, sellThis, phaseCost, phProceeds
+    });
+    phaseNum++;
+    if (phaseNum > 12) break; // safety
+  }
+
+  // Final end-state row if not already there
+  const lastPhase = phases[phases.length - 1];
+  if (lastPhase.brBuilt < newUnits || lastPhase.existLeft > keep) {
+    phases.push({ label: 'End state — fully rotated', existLeft: keep, brBuilt: newUnits, soldTotal: toSell, note: 'All ' + newUnits + ' Barnes Rd units complete · ' + keep + ' existing kept', isFinal: true });
+  } else {
+    phases[phases.length - 1].isFinal = true;
+    phases[phases.length - 1].label = 'End state — fully rotated';
+  }
+
+  const rows = [`<thead><tr>
+    <th>Stage</th>
+    <th>Existing held</th>
+    <th>Barnes Rd units</th>
+    <th>Existing income</th>
+    <th>Barnes Rd income</th>
+    <th>Combined gross / mo</th>
+    <th>vs. $25K target</th>
+    <th>Notes</th>
+  </tr></thead><tbody>`];
+
+  phases.forEach((p, i) => {
+    const existInc = p.existLeft * oldRent;
+    const brInc    = p.brBuilt * newRent;
+    const combined = existInc + brInc;
+    const diff     = combined - BE;
+    const isLast   = p.isFinal;
+    const rowCls   = isLast ? ' class="tr-sub"' : i === 0 ? '' : '';
+    rows.push(`<tr${rowCls}>
+      <td>${p.label}</td>
+      <td>${p.existLeft}${p.existLeft === keep && keep > 0 ? ' (final keep)' : ''}</td>
+      <td>${p.brBuilt}</td>
+      <td>${fmtC(existInc)}/mo<br><small style="color:var(--light)">${p.existLeft} × ${fmtC(oldRent)}</small></td>
+      <td>${fmtC(brInc)}/mo<br><small style="color:var(--light)">${p.brBuilt} × ${fmtC(newRent)}</small></td>
+      <td class="${combined >= BE ? 'vg' : ''}">${fmtC(combined)}/mo</td>
+      <td class="${diff >= 0 ? 'vg' : 'vr'}">${(diff>=0?'+':'')+fmtC(diff)}</td>
+      <td style="color:var(--muted);font-size:11px">${p.note}</td>
+    </tr>`);
+  });
+  rows.push('</tbody>');
+  setH('traj-table', rows.join(''));
+
+  // update note
+  const noteEl = document.getElementById('traj-note');
+  if (noteEl) noteEl.textContent = `Math: (existing held × $${oldRent.toLocaleString()}/mo existing rent) + (Barnes Rd units × $${newRent.toLocaleString()}/mo new rent). Each phase builds ~${unitsPerPhase} units and sells ${sellPer} existing. Table extends until all ${newUnits} Barnes Rd units are built and ${toSell} existing units are sold, ending at ${keep} existing kept long-term.`;
+}
+
 /* ── INIT ── */
 ['e-units','e-sqft','e-build','e-sell','e-price','e-rent'].forEach(id =>
   document.getElementById(id).addEventListener('input', calc)
 );
+['r-exist','r-old-rent','r-sell-per','r-old-price','r-keep'].forEach(id =>
+  document.getElementById(id).addEventListener('input', calcRotation)
+);
+// also re-run rotation when main sliders change rent or units
+['e-rent','e-units','e-sqft','e-build'].forEach(id =>
+  document.getElementById(id).addEventListener('input', calcRotation)
+);
 calc();
+calcRotation();
 </script>
 </body>
 </html>
