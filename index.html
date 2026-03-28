@@ -261,6 +261,114 @@ hr.div{border:none;border-top:.5px solid var(--border);margin:22px 0}
   </div>
 </section>
 
+<!-- ROTATION CALCULATOR -->
+<section class="section">
+  <div class="container">
+    <div class="sec-eye">Rotation calculator</div>
+    <h2 class="sec-h">Sell existing · Build new —<br><em>see the cash &amp; income impact instantly</em></h2>
+    <p class="sec-p">Two sliders. One shows the cash position — how much selling existing properties funds vs. what construction costs. The other shows how monthly income shifts as old doors close and new ones open. The income gap period models the real-world 6–8 month window between selling a rental and receiving first rent on a new build.</p>
+
+    <div class="eng">
+      <div class="eng-hdr">
+        <h3>Cash &amp; income rotation model</h3>
+        <p>Existing properties assumed at $300K avg value · $1,200/mo avg rent · New Barnes Rd units at current rent slider · Build cost at current sliders</p>
+      </div>
+
+      <div class="eng-sliders">
+        <div class="sl-row">
+          <span class="sl-lbl">Existing rentals sold</span>
+          <input type="range" id="rc-sold" min="0" max="23" step="1" value="10">
+          <span class="sl-val" id="rcv-sold">10 sold</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">New units built</span>
+          <input type="range" id="rc-built" min="0" max="30" step="1" value="10">
+          <span class="sl-val" id="rcv-built">10 units built</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Avg sale price (existing)</span>
+          <input type="range" id="rc-price" min="150000" max="500000" step="10000" value="300000">
+          <span class="sl-val" id="rcv-price">$300K avg</span>
+        </div>
+        <div class="sl-row">
+          <span class="sl-lbl">Income gap period (months)</span>
+          <input type="range" id="rc-gap" min="3" max="14" step="1" value="7">
+          <span class="sl-val" id="rcv-gap">7 months</span>
+        </div>
+      </div>
+
+      <!-- CASH POSITION BAR -->
+      <div class="be-block">
+        <div class="be-lbl">Cash position — sale proceeds vs. build cost</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div>
+            <div style="font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Proceeds in (existing sales)</div>
+            <div class="be-track">
+              <div id="rc-bar-in" class="be-fill" style="width:50%;background:#5ec98a"></div>
+            </div>
+            <div style="font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:500;color:#5ec98a;margin-top:5px" id="rc-lbl-in">$2,820,000</div>
+          </div>
+          <div>
+            <div style="font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Build cost out (new units)</div>
+            <div class="be-track">
+              <div id="rc-bar-out" class="be-fill" style="width:50%;background:#e8b84b"></div>
+            </div>
+            <div style="font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:500;color:#e8b84b;margin-top:5px" id="rc-lbl-out">$3,135,000</div>
+          </div>
+        </div>
+        <div class="be-status" id="rc-cash-status"></div>
+      </div>
+
+      <!-- INCOME SHIFT BAR -->
+      <div class="be-block" style="border-bottom:.5px solid rgba(255,255,255,.06)">
+        <div class="be-lbl">Income shift — before vs. after rotation (monthly gross)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+          <div>
+            <div style="font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Income lost (sold rentals)</div>
+            <div class="be-track">
+              <div id="rc-bar-lost" class="be-fill" style="width:40%;background:#e07070"></div>
+            </div>
+            <div style="font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:500;color:#e07070;margin-top:5px" id="rc-lbl-lost">–$12,000/mo</div>
+          </div>
+          <div>
+            <div style="font-family:'Helvetica Neue',sans-serif;font-size:10px;color:rgba(255,255,255,.3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.06em">Income gained (new units)</div>
+            <div class="be-track">
+              <div id="rc-bar-gained" class="be-fill" style="width:60%;background:#5ec98a"></div>
+            </div>
+            <div style="font-family:'Helvetica Neue',sans-serif;font-size:13px;font-weight:500;color:#5ec98a;margin-top:5px" id="rc-lbl-gained">+$25,000/mo</div>
+          </div>
+        </div>
+        <div class="be-status" id="rc-income-status"></div>
+      </div>
+
+      <!-- RESULT CARDS -->
+      <div class="eng-grid">
+        <div class="ec"><div class="ec-l">Sale proceeds (net 6%)</div><div class="ec-v gold" id="rc-proceeds">$2.82M</div><div class="ec-s" id="rc-proceeds-s">10 × $300K</div></div>
+        <div class="ec"><div class="ec-l">Build cost (all-in)</div><div class="ec-v" id="rc-buildcost">$3.14M</div><div class="ec-s" id="rc-buildcost-s">10 units</div></div>
+        <div class="ec acc"><div class="ec-l">Cash surplus / (gap)</div><div class="ec-v" id="rc-net">($315K)</div><div class="ec-s">proceeds minus build cost</div></div>
+        <div class="ec"><div class="ec-l">Break-even # to sell</div><div class="ec-v gold" id="rc-be-sell">—</div><div class="ec-s">at current build cost</div></div>
+        <div class="ec"><div class="ec-l">Monthly income — before</div><div class="ec-v" id="rc-before">$27,600/mo</div><div class="ec-s">23 existing @ $1,200</div></div>
+        <div class="ec"><div class="ec-l">Monthly income — after</div><div class="ec-v" id="rc-after">$40,600/mo</div><div class="ec-s">remaining + new units</div></div>
+        <div class="ec pos"><div class="ec-l">Net income change</div><div class="ec-v grn" id="rc-incchange">+$13,000/mo</div><div class="ec-s">permanent improvement</div></div>
+        <div class="ec"><div class="ec-l">vs. $25K break-even</div><div class="ec-v" id="rc-vbe">+$15,600</div><div class="ec-s">after rotation</div></div>
+        <div class="ec acc"><div class="ec-l">Income gap cost</div><div class="ec-v amb" id="rc-gapcost">$84,000</div><div class="ec-s" id="rc-gapcost-s">7 mo lost income absorbed</div></div>
+        <div class="ec"><div class="ec-l">Gap period income floor</div><div class="ec-v" id="rc-gapfloor">$15,600/mo</div><div class="ec-s" id="rc-gapfloor-s">during construction window</div></div>
+        <div class="ec"><div class="ec-l">$/mo gained per door rotated</div><div class="ec-v gold" id="rc-perdoor">+$1,300</div><div class="ec-s">old → new, permanently</div></div>
+        <div class="ec"><div class="ec-l">Payback on gap cost</div><div class="ec-v" id="rc-payback">6.5 mo</div><div class="ec-s">income gain covers gap cost</div></div>
+      </div>
+
+      <div class="eng-verdict">
+        <div class="ev" id="rc-verdict">Loading…</div>
+      </div>
+    </div>
+
+    <!-- COMPARISON TABLE -->
+    <div class="tp-ttl" style="margin:24px 0 12px">Snapshot comparison — before, during gap, and after rotation <span class="reactive-badge">live</span></div>
+    <table class="dt" id="rc-table" style="margin-bottom:10px"></table>
+    <p style="font-family:'Helvetica Neue',sans-serif;font-size:11px;color:var(--light);font-style:italic">Income gap = period after selling existing rental but before new unit is leased. Modeled as lost income only — no replacement income during construction. Gap cost = sold units × $1,200/mo × gap months. Gap period income floor = income from units not involved in this rotation batch.</p>
+  </div>
+</section>
+
 <!-- PHASED BUILD STRATEGY -->
 <section class="section">
   <div class="container">
@@ -981,6 +1089,134 @@ function calcRotation() {
   if (noteEl) noteEl.textContent = `Math: (existing held × $${oldRent.toLocaleString()}/mo existing rent) + (Barnes Rd units × $${newRent.toLocaleString()}/mo new rent). Each phase builds ~${unitsPerPhase} units and sells ${sellPer} existing. Table extends until all ${newUnits} Barnes Rd units are built and ${toSell} existing units are sold, ending at ${keep} existing kept long-term.`;
 }
 
+/* ── ROTATION CALCULATOR (rc) ── */
+function calcRC() {
+  const sold    = +document.getElementById('rc-sold').value;
+  const built   = +document.getElementById('rc-built').value;
+  const price   = +document.getElementById('rc-price').value;
+  const gapMo   = +document.getElementById('rc-gap').value;
+  const newRent = +document.getElementById('e-rent').value;
+  const sqft    = +document.getElementById('e-sqft').value;
+  const build   = +document.getElementById('e-build').value;
+  const EXIST   = 23;
+  const OLD_R   = 1200;
+  const COMM_R  = 0.06;
+
+  // slider labels
+  set('rcv-sold',  sold + ' sold');
+  set('rcv-built', built + ' units built');
+  set('rcv-price', '$' + Math.round(price/1000) + 'K avg');
+  set('rcv-gap',   gapMo + ' months');
+
+  // cash
+  const hardPU   = build * sqft;
+  const totalCPU = hardPU + INFRA_PU + (hardPU + INFRA_PU) * CONT + SOFT_PU * 0.9; // slightly reduced soft for partial build
+  const proceeds = sold * price * (1 - COMM_R);
+  const buildCost= built * totalCPU;
+  const cashNet  = proceeds - buildCost;
+
+  // break-even # to sell
+  const beSell   = buildCost > 0 ? Math.ceil(buildCost / (price * (1 - COMM_R))) : 0;
+
+  // income
+  const remaining   = Math.max(0, EXIST - sold);
+  const beforeInc   = EXIST * OLD_R;
+  const afterInc    = remaining * OLD_R + built * newRent;
+  const lostInc     = sold * OLD_R;
+  const gainedInc   = built * newRent;
+  const netInc      = afterInc - beforeInc;
+  const vsBe        = afterInc - BE;
+
+  // gap cost — income lost during the gap window (sold rentals gone, new not yet leased)
+  const gapCost     = sold * OLD_R * gapMo;
+  // floor income during gap = everything not being rotated right now
+  const gapFloor    = remaining * OLD_R; // units not sold still generating income
+  // payback = how many months of net income gain to recover gap cost
+  const payback     = netInc > 0 ? (gapCost / netInc).toFixed(1) : '∞';
+  // per door
+  const perDoor     = sold > 0 && built > 0 ? Math.round((gainedInc - lostInc) / Math.min(sold, built)) : (newRent - OLD_R);
+
+  // ── BARS ──
+  const maxCash = Math.max(proceeds, buildCost, 1);
+  pct('rc-bar-in',  proceeds/maxCash*100,    '#5ec98a');
+  pct('rc-bar-out', buildCost/maxCash*100,   '#e8b84b');
+  const maxInc = Math.max(lostInc, gainedInc, 1);
+  pct('rc-bar-lost',   lostInc/maxInc*100,   '#e07070');
+  pct('rc-bar-gained', gainedInc/maxInc*100, '#5ec98a');
+
+  // labels
+  set('rc-lbl-in',     fmtC(proceeds));
+  set('rc-lbl-out',    fmtC(buildCost));
+  set('rc-lbl-lost',   '–' + fmtC(lostInc) + '/mo');
+  set('rc-lbl-gained', '+' + fmtC(gainedInc) + '/mo');
+
+  // status lines
+  const cashEl = document.getElementById('rc-cash-status');
+  if (cashEl) {
+    if (cashNet >= 0) { cashEl.textContent = fmtD(cashNet) + ' surplus — proceeds fully cover build cost with cash to spare.'; cashEl.style.color = '#5ec98a'; }
+    else { cashEl.textContent = fmtD(Math.abs(cashNet)) + ' gap — proceeds cover ' + Math.round(proceeds/buildCost*100) + '% of build cost. Remainder from construction loan or additional portfolio sales.'; cashEl.style.color = '#e8b84b'; }
+  }
+  const incEl = document.getElementById('rc-income-status');
+  if (incEl) {
+    if (netInc >= 0) { incEl.textContent = 'Net income improves by ' + fmtC(netInc) + '/mo permanently — new units outperform what was sold.'; incEl.style.color = '#5ec98a'; }
+    else { incEl.textContent = 'Net income drops ' + fmtC(Math.abs(netInc)) + '/mo — sold more than built. Build more units to offset.'; incEl.style.color = '#e07070'; }
+  }
+
+  // result cards
+  set('rc-proceeds',   fmtD(proceeds));
+  set('rc-proceeds-s', sold + ' × ' + fmtD(price) + ' net 6%');
+  set('rc-buildcost',  fmtD(buildCost));
+  set('rc-buildcost-s',built + ' units all-in');
+  set('rc-net',        (cashNet>=0?'+':'')+fmtD(cashNet));
+  const netEl2 = document.getElementById('rc-net');
+  if (netEl2) netEl2.className = 'ec-v ' + (cashNet>=0?'grn':'red');
+  set('rc-be-sell',    beSell + ' units');
+  set('rc-before',     fmtC(beforeInc) + '/mo');
+  set('rc-after',      fmtC(afterInc) + '/mo');
+  set('rc-incchange',  (netInc>=0?'+':'')+fmtC(netInc)+'/mo');
+  const incChEl = document.getElementById('rc-incchange');
+  if (incChEl) incChEl.className = 'ec-v ' + (netInc>=0?'grn':'red');
+  set('rc-vbe',        (vsBe>=0?'+':'')+fmtC(vsBe));
+  const vbeEl3 = document.getElementById('rc-vbe');
+  if (vbeEl3) vbeEl3.className = 'ec-v ' + (vsBe>=0?'grn':'red');
+  set('rc-gapcost',    fmtD(gapCost));
+  set('rc-gapcost-s',  gapMo + ' mo × ' + sold + ' units × ' + fmtC(OLD_R));
+  set('rc-gapfloor',   fmtC(gapFloor) + '/mo');
+  set('rc-gapfloor-s', remaining + ' untouched units still paying');
+  set('rc-perdoor',    (perDoor>=0?'+':'')+fmtC(perDoor)+'/mo');
+  set('rc-payback',    payback + ' mo');
+
+  // verdict
+  let rv2 = '';
+  if (sold === 0 && built === 0) {
+    rv2 = 'Move the sliders to model a scenario.';
+  } else if (built === 0) {
+    rv2 = `<strong>Sell ${sold}, build nothing yet.</strong> Proceeds of ${fmtD(proceeds)} banked. Monthly income drops ${fmtC(lostInc)}/mo to ${fmtC(afterInc)}/mo — ${afterInc>=BE?fmtC(vsBe)+' above':''+fmtC(Math.abs(vsBe))+' below'} the $25K target. Capital is ready to deploy when construction starts.`;
+  } else if (sold === 0) {
+    rv2 = `<strong>Build ${built} new units, sell nothing yet.</strong> Build cost of ${fmtD(buildCost)} must be funded by loan. Income adds ${fmtC(gainedInc)}/mo once leased — net income rises to ${fmtC(afterInc)}/mo.`;
+  } else {
+    rv2 = `<strong>Sell ${sold} existing · Build ${built} new.</strong> Proceeds: ${fmtD(proceeds)} ${cashNet>=0?'— covers build cost with '+fmtD(cashNet)+' to spare.':'— '+fmtD(Math.abs(cashNet))+' gap vs. build cost of '+fmtD(buildCost)+'.'} Income goes from ${fmtC(beforeInc)}/mo to ${fmtC(afterInc)}/mo — a <strong>${netInc>=0?'+':'-'}${fmtC(Math.abs(netInc))}/mo permanent shift</strong>. During the ${gapMo}-month build gap, income floor is ${fmtC(gapFloor)}/mo from the ${remaining} untouched rentals. Gap cost to absorb: ${fmtD(gapCost)} — recovered in ${payback} months once new units lease up.`;
+  }
+  setH('rc-verdict', rv2);
+
+  // comparison table
+  const tRows = [`<thead><tr><th>Period</th><th>Existing units</th><th>Barnes Rd units</th><th>Monthly gross</th><th>vs. $25K target</th><th>Notes</th></tr></thead><tbody>`];
+  // Today
+  tRows.push(`<tr><td>Today — before any rotation</td><td>${EXIST} units</td><td>0</td><td>${fmtC(beforeInc)}/mo</td><td class="${beforeInc>=BE?'vg':'va'}">${(beforeInc-BE>=0?'+':'')+fmtC(beforeInc-BE)}</td><td style="color:var(--muted);font-size:11px">All 23 existing, avg $1,200/mo</td></tr>`);
+  // Gap period
+  const gapInc = gapFloor; // during gap: sold units gone, new not leased yet
+  tRows.push(`<tr><td>During gap (${gapMo} mo · sold, not yet built)</td><td>${remaining} units</td><td>0 leased yet</td><td class="${gapInc>=BE?'':'vr'}">${fmtC(gapInc)}/mo</td><td class="${gapInc>=BE?'vg':'vr'}">${(gapInc-BE>=0?'+':'')+fmtC(gapInc-BE)}</td><td style="color:var(--muted);font-size:11px">Sold rentals closed · new units under construction · gap cost: ${fmtD(gapCost)}</td></tr>`);
+  // After
+  tRows.push(`<tr class="tr-sub"><td>After — all new units leased</td><td>${remaining} units</td><td>${built} leased</td><td>${fmtC(afterInc)}/mo</td><td class="${vsBe>=0?'vg':'vr'}">${(vsBe>=0?'+':'')+fmtC(vsBe)}</td><td style="color:var(--muted);font-size:11px">Permanent new baseline · ${fmtC(netInc>=0?netInc:0)}/mo improvement</td></tr>`);
+  tRows.push('</tbody>');
+  setH('rc-table', tRows.join(''));
+}
+
+function pct(id, p, color) {
+  const el = document.getElementById(id);
+  if (el) { el.style.width = Math.max(Math.min(p,100),2)+'%'; if(color) el.style.background=color; }
+}
+
 /* ── INIT ── */
 ['e-units','e-sqft','e-build','e-sell','e-price','e-rent'].forEach(id =>
   document.getElementById(id).addEventListener('input', calc)
@@ -988,12 +1224,18 @@ function calcRotation() {
 ['r-exist','r-old-rent','r-sell-per','r-old-price','r-keep'].forEach(id =>
   document.getElementById(id).addEventListener('input', calcRotation)
 );
-// also re-run rotation when main sliders change rent or units
 ['e-rent','e-units','e-sqft','e-build'].forEach(id =>
   document.getElementById(id).addEventListener('input', calcRotation)
 );
+['rc-sold','rc-built','rc-price','rc-gap'].forEach(id =>
+  document.getElementById(id).addEventListener('input', calcRC)
+);
+['e-rent','e-sqft','e-build'].forEach(id =>
+  document.getElementById(id).addEventListener('input', calcRC)
+);
 calc();
 calcRotation();
+calcRC();
 </script>
 </body>
 </html>
