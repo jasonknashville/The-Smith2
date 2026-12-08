@@ -73,25 +73,25 @@ a{color:inherit;text-underline-offset:3px}
 <div class="hero"><div class="wrap">
 <div class="kicker">Property decision tool</div>
 <h1>Barnes Rd<br><em>What should we do?</em></h1>
-<p>Compare selling both properties as-is, creating a rear homesite, and finishing the 1133 renovation. Move a slider to see what each path adds after modeled costs.</p>
+<p>Start with one question: if we sell the two properties as they sit today, how much more would we actually keep by doing extra work first?</p><p style="margin-top:10px">1125 and 1133 each have a house today. The rear-lot option would take land from behind both houses to create a third property that could be sold separately, if approved.</p>
 <div class="grid" id="headline"></div>
 </div></div>
 <main class="wrap">
-<section aria-labelledby="inputs-title">
+<section aria-labelledby="compare-title">
+<h2 id="compare-title">What would we actually do?</h2><p style="margin-bottom:8px">Read the 1125 and 1133 lines on each card to see what happens to each house. The first card is the baseline. The other cards show how much extra you would keep after paying for the work.</p>
+<p class="muted">Modeled net deducts selling costs, project spend and entered carry. It excludes loan payoff, income tax, land basis, unmodeled holding costs and rental cash flow.</p>
+<p class="note">Start with two separate questions. Can we get a third lot approved behind the existing houses? And can we finish the work already started at 1133 for less than the extra money it would bring at sale? The combined option only works if both answers are yes.</p>
+<div class="tabs" style="margin-top:15px" id="path-groups" role="group" aria-label="Scenario groups"></div>
+<div class="cards" id="paths"></div><p style="margin-top:12px"><a href="#assumptions">Change the prices and costs ↓</a></p>
+</section>
+<section id="assumptions" aria-labelledby="inputs-title">
 <h2 id="inputs-title">Test your assumptions</h2>
-<p class="muted">Start with Brent’s illustrative figures. Drag a slider or type a value for a precise estimate.</p>
+<p class="muted">The numbers start with Brent’s example estimates. Change an assumption here to see the updated results in the cards above.</p>
 <div class="panel">
 <div class="engine-head"><small>Barnes Rd · Live sale model</small><button id="reset" type="button">Reset to Brent’s defaults</button></div>
 <div class="panel-body"><div class="tabs" id="input-groups" role="group" aria-label="Assumption groups"></div><div class="fields" id="fields"></div>
 <p class="hint muted" id="input-hint">Dollar inputs are in thousands ($150 = $150,000). Edits last until you reload this page.</p></div>
 </div>
-</section>
-<section aria-labelledby="compare-title">
-<h2 id="compare-title">Compare the paths</h2>
-<p class="muted">Modeled net deducts selling costs, project spend and entered carry. It excludes loan payoff, income tax, land basis, unmodeled holding costs and rental cash flow.</p>
-<p class="note">Use two intact sales as the fallback. Verify rear-lot feasibility and price the simplified renovation independently. Compare any rear build with selling the same approved lot. Larger development stays parked under the current infrastructure assumptions.</p>
-<div class="tabs" style="margin-top:15px" id="path-groups" role="group" aria-label="Scenario groups"></div>
-<div class="cards" id="paths"></div>
 </section>
 <section aria-labelledby="threshold-title">
 <h2 id="threshold-title">What would change the decision?</h2>
@@ -110,6 +110,92 @@ a{color:inherit;text-underline-offset:3px}
 </script>
 <script>
 const source = JSON.parse(document.querySelector('#source').textContent);
+const propertyPlans = [
+  [
+    "Sell the existing house and its land as one property.",
+    "Sell the existing house and its land as one property."
+  ],
+  [
+    "Include the existing property in one package sale.",
+    "Include the existing property in the same package sale."
+  ],
+  [
+    "Keep the house standing and sell it with a smaller lot.",
+    "Keep the house standing and sell it with a smaller lot. Sell the new vacant lot behind both houses separately."
+  ],
+  [
+    "Sell the existing property and share any relevant feasibility work with buyers.",
+    "Sell the existing property and share any relevant feasibility work with buyers."
+  ],
+  [
+    "Either sell this property now or keep it while selling 1133.",
+    "Either sell this property now or keep it while selling 1125."
+  ],
+  [
+    "Sell the existing property, with light prep if it pays off here.",
+    "Sell the existing property, with light prep if it pays off here."
+  ],
+  [
+    "Keep the existing property.",
+    "Keep the existing property."
+  ],
+  [
+    "Sell the existing property as-is.",
+    "Finish the partially gutted areas, keep the current floor plan, then sell."
+  ],
+  [
+    "Sell the existing property as-is.",
+    "Do the full structural remodel, including the dormer and structural openings, then sell."
+  ],
+  [
+    "Sell the existing property as-is.",
+    "Keep and sell the existing house. Build and separately sell one new house in front."
+  ],
+  [
+    "Keep and sell the existing house. Build and separately sell one new house behind it.",
+    "Keep and sell the existing house. The proposed route to the new house would branch off this driveway."
+  ],
+  [
+    "Keep and sell the existing house with a smaller lot.",
+    "Keep and sell the existing house with a smaller lot. Build one house on the new lot carved behind both properties and sell it separately."
+  ],
+  [
+    "Keep the house standing and sell it with a smaller lot.",
+    "Finish the partially gutted areas without changing the floor plan, then sell. Sell the new vacant lot behind both houses separately."
+  ],
+  [
+    "Sell the existing property as-is.",
+    "Finish and sell the existing house. Build and separately sell one new house in front."
+  ],
+  [
+    "Keep and sell the existing house. Build and separately sell one new house behind it.",
+    "Finish and sell the existing house. The proposed route to the new house would branch off this driveway."
+  ],
+  [
+    "Keep and sell the existing house with a smaller lot.",
+    "Finish and sell the existing house with a smaller lot. Build one house on the new lot behind both properties and sell it separately."
+  ],
+  [
+    "Sell the existing property as-is.",
+    "Do the full structural remodel and sell the existing house. Build and separately sell one new house in front."
+  ],
+  [
+    "Sell the existing property as-is.",
+    "Demolish the existing house, build one replacement and sell it."
+  ],
+  [
+    "Sell the existing property as-is.",
+    "Replace the existing house and build another in front. Sell the two new houses separately."
+  ],
+  [
+    "Keep and sell the existing house. Build and separately sell one additional house.",
+    "Keep and sell the existing house. Build and separately sell one additional house."
+  ],
+  [
+    "Consider including this property in a developer sale or a new approvals effort.",
+    "Consider including this property in a developer sale or a new approvals effort."
+  ]
+];
 const defaults = source.fields.map(([, value]) => value);
 let inputs = [...defaults];
 const $ = id => document.getElementById(id);
@@ -229,7 +315,10 @@ function drawInputs() {
 }
 
 function pathCard(index, state) {
-  const [[title, sales], , , , , [status, gate, risk, detail]] = source.rows[index];
+  const [[sourceTitle, sales], , , , , [status, gate, risk, detail]] = source.rows[index];
+  const titles = {0:'Sell both properties as they are', 2:'Sell both houses and a new vacant rear lot', 7:'Finish the existing house at 1133, then sell both', 12:'Finish 1133 and sell the new vacant rear lot'};
+  const title = titles[index] ?? sourceTitle.split(' · ')[1];
+  const [plan1125, plan1133] = propertyPlans[index];
   const row = state.rows[index];
   const notes = {
     1: `At the same selling cost rate, the package needs ${cash(state.baseline)} gross to tie two independent sales.`,
@@ -246,19 +335,19 @@ function pathCard(index, state) {
     ? 'Compare the full structural scope and resale price directly with the simplified renovation.'
     : gate;
   return `<article class="card"><span class="badge">${badge} · ${sales}</span>
-    <h3>${title}</h3>${figures}<p>${gateText}</p>
+    <h3>${title}</h3><p><strong>1125</strong> · ${plan1125}</p><p><strong>1133</strong> · ${plan1133}</p>${figures}<p><strong>Check first</strong> · ${gateText}</p>
     <details data-path="${index}"><summary>See trade-offs and cost breakdown</summary>
-    <p class="muted">${risk}</p>${breakdown}<p>${notes[index] ?? detail}</p></details></article>`;
+    <p class="muted">${sourceTitle} · ${risk}</p>${breakdown}<p>${notes[index] ?? detail}</p></details></article>`;
 }
 
 function drawResults() {
   const state = model(inputs);
   const { rows, target, lotTie, buildTie, frontCeiling, simpleTie, fullTie, keep } = state;
   $('headline').innerHTML = [
-    ['Sell both as-is', cash(state.intact), 'Baseline net'],
-    ['Sell approved rear lot', delta(rows[2].change), 'vs. baseline · approvals pending'],
-    ['Simplify 1133 renovation', delta(rows[7].change), 'vs. baseline · price the work'],
-    ['Renovate + sell rear lot', delta(rows[12].change), 'vs. baseline · both gates apply'],
+    ['Sell both as-is', cash(state.intact), 'What the two sales leave after selling costs'],
+    ['Sell houses + vacant lot', delta(rows[2].change), 'Extra vs. as-is, if the third lot is approved'],
+    ['Finish 1133, sell both', delta(rows[7].change), 'Extra vs. as-is, after renovation costs'],
+    ['Finish 1133 + sell lot', delta(rows[12].change), 'Extra vs. as-is, if both work out'],
   ].map(([title, amount, caption]) => `<div class="metric"><div class="metric-label">${title}</div><strong>${amount}</strong><small>${caption}</small></div>`).join('');
   const opened = new Set(Array.from($('paths').querySelectorAll('details[open]'), el => el.dataset.path));
   $('paths').innerHTML = pathGroups[pathGroup][1].map(index => pathCard(index, state)).join('');
