@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Barnes Rd Decision Tool</title>
+<style>
+:root{--navy:#1a2332;--gold:#c9a84c;--cream:#f8f6f1;--green:#2d7a4f;--red:#a62e24;--muted:#5a6478;--border:#e0dbd0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--navy);font:16px/1.55 Georgia,serif}
+.wrap{width:min(1060px,calc(100% - 40px));margin:auto}
+header,.hero,.engine-head,footer{background:var(--navy);color:white}
+header{border-bottom:1px solid #ffffff29;padding:16px 0}
+header .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.kicker,.metric-label,button,label,.badge,.tab,small,summary{font:700 .76rem/1.4 system-ui,sans-serif}
+.kicker,.metric-label{text-transform:uppercase;letter-spacing:.11em}
+.hero{padding:47px 0 32px;border-bottom:3px solid var(--gold)}
+.hero .kicker,.hero em,.engine-head small{color:#e8c873}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(2.7rem,7vw,5rem);font-weight:normal;line-height:1.03;margin:10px 0 16px}
+h1 em{font-weight:normal}
+h2{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.1;font-weight:normal;margin-bottom:9px}
+h3{font-size:1.17rem;line-height:1.3}
+.hero p{max-width:690px;color:#e5e6eb}
+section{margin:36px 0}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.metric,.card,.panel,details{border:1px solid var(--border);border-radius:8px;background:white}
+.metric,.card{padding:15px 17px}
+.hero .grid{margin-top:25px}
+.hero .metric{background:#ffffff0b;border-color:#ffffff31}
+.metric strong{display:block;font-size:clamp(1.4rem,3vw,2rem);font-weight:normal;line-height:1.2;margin:5px 0}
+.hero .metric strong{color:#f0ce77}
+.metric small,.muted{color:var(--muted);font-weight:normal}
+.hero .metric small{color:#e5e6eb}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.note{border-left:3px solid var(--gold);padding:11px 15px;background:#f1ebda;margin-top:14px}
+.panel{overflow:hidden;margin-top:16px}
+.engine-head{padding:15px 19px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.panel-body{padding:15px 19px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 13px}
+button{cursor:pointer;color:var(--navy);background:#fff;border:1px solid var(--border);border-radius:5px;padding:9px 12px}
+button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+button:hover{border-color:#927529}
+:focus-visible{outline:2px solid #906812;outline-offset:3px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 100px;column-gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid #eeeae1}
+.field label{grid-column:1/-1}
+input[type=range]{width:100%;margin:0;accent-color:var(--gold)}
+input[type=number]{font:inherit;width:100%;border:1px solid var(--border);border-radius:5px;padding:4px 7px;background:var(--cream);color:var(--navy)}
+.field input:invalid{border-color:var(--red)}
+.hint{font-size:.89rem;margin-top:10px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{border-top:3px solid var(--gold)}
+.card p{margin-top:7px}
+.badge{display:inline-block;background:#f4efdf;padding:3px 7px;border-radius:4px;margin-bottom:8px}
+.numbers{display:flex;column-gap:19px;row-gap:5px;flex-wrap:wrap;margin:10px 0 7px}
+.numbers strong{display:block;font-size:1.55rem;font-weight:normal;line-height:1.1}
+.card details{border:0;margin:8px 0 0;padding:0}
+details{padding:10px 15px;margin:10px 0}
+summary{cursor:pointer;padding:5px 0}
+details p{margin-top:8px}
+.thresholds h3{margin-bottom:4px}
+.thresholds strong{font-weight:normal;font-size:1.45rem}
+footer{padding:18px 0;font-size:.9rem}
+a{color:inherit;text-underline-offset:3px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fields,.cards{grid-template-columns:1fr}.hero{padding-top:32px}}
+@media(max-width:360px){.wrap{width:calc(100% - 24px)}.metric,.card,.panel-body{padding:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="kicker">Barnes Road · Scenario review</span><span class="kicker">1125 + 1133 · Antioch, TN</span></div></header>
+<div class="hero"><div class="wrap">
+<div class="kicker">Property decision tool</div>
+<h1>Barnes Rd<br><em>What should we do?</em></h1>
+<p>Compare selling both properties as-is, creating a rear homesite, and finishing the 1133 renovation. Move a slider to see what each path adds after modeled costs.</p>
+<div class="grid" id="headline"></div>
+</div></div>
+<main class="wrap">
+<section aria-labelledby="inputs-title">
+<h2 id="inputs-title">Test your assumptions</h2>
+<p class="muted">Start with Brent’s illustrative figures. Drag a slider or type a value for a precise estimate.</p>
+<div class="panel">
+<div class="engine-head"><small>Barnes Rd · Live sale model</small><button id="reset" type="button">Reset to Brent’s defaults</button></div>
+<div class="panel-body"><div class="tabs" id="input-groups" role="group" aria-label="Assumption groups"></div><div class="fields" id="fields"></div>
+<p class="hint muted" id="input-hint">Dollar inputs are in thousands ($150 = $150,000). Edits last until you reload this page.</p></div>
+</div>
+</section>
+<section aria-labelledby="compare-title">
+<h2 id="compare-title">Compare the paths</h2>
+<p class="muted">Modeled net deducts selling costs, project spend and entered carry. It excludes loan payoff, income tax, land basis, unmodeled holding costs and rental cash flow.</p>
+<p class="note">Use two intact sales as the fallback. Verify rear-lot feasibility and price the simplified renovation independently. Compare any rear build with selling the same approved lot. Larger development stays parked under the current infrastructure assumptions.</p>
+<div class="tabs" style="margin-top:15px" id="path-groups" role="group" aria-label="Scenario groups"></div>
+<div class="cards" id="paths"></div>
+</section>
+<section aria-labelledby="threshold-title">
+<h2 id="threshold-title">What would change the decision?</h2>
+<p class="muted">Live break-even points from the assumptions above.</p>
+<div class="cards thresholds" id="thresholds" style="margin-top:15px"></div>
+</section>
+<section aria-labelledby="diligence-title">
+<h2 id="diligence-title">What needs to be verified?</h2>
+<p class="muted">Brent’s screening notes are working assumptions for due diligence.</p>
+<div id="maps"></div>
+</section>
+</main>
+<footer><div class="wrap">Source assumptions and scenario gates from <a href="https://barnes-road-scenario-review.brentspc.chatgpt.site/matrix">Brent’s Decision Matrix</a> · Interface modeled after <a href="https://jasonknashville.github.io/The-Smith2/">Barnes Rd Development</a></div></footer>
+<script id="source" type="application/json">
+{"fields":[["1125 intact sale",600],["1133 intact sale",575],["1133 full renovation resale",850],["1133 simplified resale",790],["1133 replacement resale test",725],["Full renovation cost",466],["Simplified renovation cost",148],["Rear replacement + demo",550],["Approved rear tract sale",150],["Rear lot creation cost",35],["Rear split: combined existing-home value loss",50],["1133 front new-house sale",650],["1133 front structure",450],["1133 front site + access",84],["1125 rear new-house sale (placeholder)",650],["1125 rear structure (placeholder)",450],["1125 rear site + access (placeholder)",84],["Cross-parcel rear new-house sale (placeholder)",650],["Cross-parcel rear structure (placeholder)",450],["Cross-parcel rear site + access (placeholder)",84],["1133 front: value loss to retained home",50],["1125 rear: value loss to existing homes",50],["C design: loss to rear replacement from front build",0],["Carry per new house",25],["Extra lot approval carry",0],["Extra 1133 renovation carry",0],["Selling costs (%)",7],["Optional added-gain target",0]],"rows":[[["D1 · Sell both existing tracts","2 sales"],["$1,175k","Net $1,092.8k"],["$0k","Carry $0k"],["Even"],["$0k"],["Baseline","Confirm individual as-is prices, condition disclosures and title.","Low • no build","1125 and 1133 sell separately. Market simultaneously or stage the timing. No transaction assumes a package discount."]],[["D2 · Sell both as one package","1 sale"],["Not priced"],["Not priced"],["Not ranked"],["Unverified"],["Price check","Compare a real combined offer with the two independent sale nets.","Low • no build","One buyer and one closing could be easier. At equal selling costs the package needs $1,175k gross to tie; do not assume a developer pays for unapproved density."]],[["D3 · Sell a third homesite","3 sales"],["$1,275k","Net $1,150.8k"],["$35k","Carry $0k"],["+$58k"],["$50k"],["Prove first","Rear flag/access, survey, septic + reserve and new site soils.","Medium • entitlement only","A separately deeded, approved rear lot spanning both parcels. Keep both homes; no house construction. $35k models approval/creation, not installation of a full drive or house utilities."]],[["D4 · Sell with the feasibility work attached","2 sales"],["Not priced"],["Not priced"],["Not ranked"],["Unverified"],["Fallback","Find a buyer who pays enough extra for documented buildability without a completed split.","Low to medium • selective diligence","Sell both existing parcels individually, with a survey/soils or a credible approval path on one or both. No separate homesite proceeds unless it is actually conveyed."]],[["D5 · Sell one, retain the other","1 now"],["Not priced"],["Not priced"],["Not ranked"],["Unverified"],["Phase / hold","Choose which to retain and avoid signing away a future driveway or split.","Low • reversible on retained tract","Selling only 1125 yields $558k; only 1133 yields $534.8k before debt and taxes. Not directly ranked: you still own the other tract."]],[["D5a · Sale prep only on 1125 or 1133","2 sales"],["Not priced"],["Not priced"],["Not ranked"],["Unverified"],["Scope before pricing","Separate ordinary prep from repair or renovation; only do work with a clear resale payoff.","Low • short prep","No major layout or utility changes. Every $10k of prep needs about $10.8k in added gross sale value before any extra holding cost."]],[["D6 · Keep both for now","0 sales"],["Not priced"],["Not priced"],["Not ranked"],["Unverified"],["Defer","Revisit on better sale evidence, entitlement certainty or a change in goals.","Low • no disposal","No sale proceeds; retained equity is not zero. Not ranked against exits. Rental yield and debt service are intentionally outside this sale matrix."]],[["B− · Simplified renovation, no build","2 sales"],["$1,390k","Net $1,144.7k"],["$148k","Carry $0k"],["+$52k"],["$0k"],["Price it","Confirm as-is value and finish-out condition; major systems, structure and deck replacement are separate.","Medium • renovation","Same room layout, finish the partially gutted areas, retain 1133 footprint and 1125 unchanged. Can sell with or without first testing the land."]],[["A− · Full Tyler renovation, no build","2 sales"],["$1,450k","Net $882.5k"],["$466k","Carry $0k"],["−$210.3k"],["$0k"],["Weak at inputs","Prove a large resale premium before adding structural scope.","High • structural renovation","No new house. Includes dormer, structural openings and more interior scope; compare directly with simplified B."]],[["E1 · Build on 1133 only","3 sales"],["$1,775k","Net $1,091.8k"],["$534k","Carry $25k"],["−$1k"],["$50k"],["Hold","Front fee-simple layout not established; detached two-family / title route not cleared.","High • one build","Existing houses sold intact except the modeled front yard/privacy effect. Confirm separate legal sale, clear septic reserve, and early fork or approved curb cut."]],[["E2 · Build on 1125 only","3 sales"],["$1,775k","Net $1,091.8k"],["$534k","Carry $25k"],["−$1k"],["$50k"],["Placeholder only","Prove pad, independent sale, recorded 1133 rear access and wastewater; leave 1125 driveway alone.","High • one build","Uses unverified comparison placeholders, not 1125 bids. Yard impact can land on both properties; do not treat it as identical to 1133 front."]],[["E3 · Build on new rear fee-simple tract","3 sales"],["$1,775k","Net $1,091.8k"],["$534k","Carry $25k"],["−$1k"],["$50k"],["Placeholder only","Same D3 gates, plus fully priced access/utilities, grades, approvals and new-house comp.","High • lot + build","Distinct from E2: lot is carved across both rear boundaries. Site allowance is a placeholder for total enabling and installation, not $84k plus D3’s $35k."]],[["B + D3 · Simplified renovation and lot sale","3 sales"],["$1,490k","Net $1,202.7k"],["$183k","Carry $0k"],["+$110k"],["$50k"],["Conditional leader","Both B and D3 must earn their margin; prove loss on renovated 1133 separately.","Medium–high • two workstreams","Adds the independent B upside and D3 upside in the current model. Yard/privacy may be worth more to the renovated buyer, so stress the combined loss."]],[["B · Simplified renovation + 1133 front build","3 sales"],["$1,990k","Net $1,143.7k"],["$682k","Carry $25k"],["+$51k"],["$50k"],["Test front separately","B scope and E1 title/access/soils are independent gates.","High • renovation + build","Original B is shown here with both parcels, conservative front sale and explicit new-house carry. Resale and construction figures are illustrative."]],[["B + E2 · Renovate 1133, build on 1125","3 sales"],["$1,990k","Net $1,143.7k"],["$682k","Carry $25k"],["+$51k"],["$50k"],["Placeholder only","B scope plus E2 access, wastewater and independent title; preserve 1133 buyer privacy.","High • renovation + build","Test building on 1125 rather than 1133 without treating 1125 pad costs or the effect on 1133 as verified."]],[["B + E3 · Renovate 1133, build on the rear tract","3 sales"],["$1,990k","Net $1,143.7k"],["$682k","Carry $25k"],["+$51k"],["$50k"],["Placeholder only","B scope plus the rear fee-simple lot and fully priced infrastructure.","High • renovation + build","Compare directly with B + D3. Same renovated house and yard assumptions; the question is what building adds over selling the same approved lot."]],[["A · Full renovation + 1133 front build","3 sales"],["$2,050k","Net $881.5k"],["$1,000k","Carry $25k"],["−$211.3k"],["$50k"],["Weak at inputs","E1 approvals plus substantial price uplift on the remodeled rear house.","Very high • structural + build","Adds E1 to Tyler’s full structural scope. No positive benefit assumed from taking both risks together."]],[["C− · Replace 1133 only","2 sales"],["$1,325k","Net $657.3k"],["$550k","Carry $25k"],["−$435.5k"],["$0k"],["Weak at inputs","Prove replacement resale before demolition; verify existing pad and service reuse.","High • demo + build","Keep 1125 as-is. Uses replacement resale placeholder with no front-home loss. Not the same as a front addition."]],[["C · Replace 1133 + build a front house","3 sales"],["$1,975k","Net $702.8k"],["$1,084k","Carry $50k"],["−$390k"],["$0k"],["Weak at inputs","Two legal sales, two approvable services, site reuse and buyer privacy before demolition.","Very high • demo + two builds","1125 sold intact. Replacement rear value loss defaults to zero as a layout target, not a finding. Carry modeled per new house."]],[["F · Keep both + add one on each parcel","4 sales"],["Not priced"],["Not priced"],["Not ranked"],["Unverified"],["Not underwritten","Parcel-specific unit approval and separate financeable titles on both; wastewater and access for all four.","Very high • two builds + shared interfaces","Four fee-simple lots at two acres each do not fit the roughly seven acres. Another independently approved ownership/zoning path would need to pencil. Do not sum E1 and E2: the parcels can share access, costs and resale impacts."]],[["G · Sell to a developer / pursue new entitlements","Varies"],["Not priced"],["Not priced"],["Not ranked"],["Unverified"],["Parked","Need a real premium or credible funded utility plan before reviving larger density.","High • entitlement / infrastructure","Treat old neighborhood concept as uneconomic on existing study. A paid option or written offer shifts who funds the work, but compare exclusivity, time, contingencies and net at closing. No unapproved yield in the base case."]]],"maps":["Rear fee-simple tract","GIS screen: about 2.48 acres with 1125, 2.36 with 1133, and 2.15 for the rear tract. No street frontage. Approx. 228 ft of new drive from the existing 1133 drive end, with the steepest sampled ground segment around 6.4%. Not a survey or engineered grade. Prove Metro access rules, fire access, soils, drain-field setbacks and recorded rights first.","1133 front and 1125 rear","The short 1133 front walkout is worth screening, but a standard two-acre front split is not evident. A different title structure is not building permission. At 1125, keep its original drive untouched; the rear-branch concept would come off 1133 past the tree line only if permanent access, utility rights and privacy work. No route crosses a neighbor.","Wastewater","Both houses use septic. An archived 1133 inspection indicates the backyard system but does not locate the field or reserve. Locate both existing systems before drawing boundaries; prove a separate disposal/reserve area or approved sewer connection for each new house. Nearby sewer service is not a confirmed usable tie-in.","Title and buyer experience","Prefer recorded fee-simple parcels where viable. For an HPR or any shared access, verify zoning approval, recorded declarations/easements, maintenance and lender/title acceptance before relying on separate sales. Protect garage maneuvering, parking, separate usable yards and sightlines. No demolition before the two exits are viable."]}
+</script>
+<script>
+const source = JSON.parse(document.querySelector('#source').textContent);
+const defaults = source.fields.map(([, value]) => value);
+let inputs = [...defaults];
+const $ = id => document.getElementById(id);
+const cash = value => {
+  const rounded = Math.round(Math.abs(value) * 10 + 1e-8) / 10;
+  return (value < 0 && rounded ? '−' : '') + '$' + rounded.toLocaleString('en-US', {maximumFractionDigits:1}) + 'K';
+};
+const delta = value => Math.abs(value) < .05 ? 'Even' : (value > 0 ? '+' : '') + cash(value);
+const tone = value => value >= .05 ? 'pos' : value <= -.05 ? 'neg' : '';
+const inputGroups = [
+  ['Start here', [0,1,6,3,8,9,10,26]],
+  ['Renovation', [1,3,6,2,5,25]],
+  ['Single house builds', [11,12,13,20,14,15,16,21,17,18,19,23]],
+  ['Rear lot & carry', [8,9,10,24,25,23,27,26]],
+  ['Replacement', [4,7,22,23,11,12,13]],
+];
+const pathGroups = [
+  ['Start here', [0,2,7,12]],
+  ['Sell or hold', [0,1,2,3,4,5,6]],
+  ['Renovate', [7,8,12,13,14,15,16]],
+  ['Build or replace', [9,10,11,17,18,19,20]],
+];
+let inputGroup = 0;
+let pathGroup = 0;
+
+function model(values) {
+  const [
+    sale1125, sale1133, fullResale, simpleResale, replacementResale,
+    fullCost, simpleCost, replacementCost, lotSale, lotCost, lotLoss,
+    frontSale, frontStructure, frontSite, rear1125Sale, rear1125Structure,
+    rear1125Site, crossSale, crossStructure, crossSite, frontLoss,
+    rear1125Loss, replacementLoss, buildCarry, lotCarry, renoCarry, sellingRate, target
+  ] = values;
+  const keep = 1 - sellingRate / 100;
+  const baseline = sale1125 + sale1133;
+  const intact = baseline * keep;
+  const result = (gross, spend = 0, carry = 0, loss = 0) => {
+    const adjustedGross = gross - loss;
+    const net = adjustedGross * keep - spend - carry;
+    return { gross: adjustedGross, spend, carry, loss, net, change: net - intact };
+  };
+  const simpleGross = sale1125 + simpleResale;
+  const fullGross = sale1125 + fullResale;
+  const replacementGross = sale1125 + replacementResale;
+  const frontCost = frontStructure + frontSite;
+  const rear1125Cost = rear1125Structure + rear1125Site;
+  const crossCost = crossStructure + crossSite;
+  const rows = {
+    0: result(baseline),
+    2: result(baseline + lotSale, lotCost, lotCarry, lotLoss),
+    7: result(simpleGross, simpleCost, renoCarry),
+    8: result(fullGross, fullCost, renoCarry),
+    9: result(baseline + frontSale, frontCost, buildCarry, frontLoss),
+    10: result(baseline + rear1125Sale, rear1125Cost, buildCarry, rear1125Loss),
+    11: result(baseline + crossSale, crossCost, buildCarry, lotLoss),
+    12: result(simpleGross + lotSale, simpleCost + lotCost, renoCarry + lotCarry, lotLoss),
+    13: result(simpleGross + frontSale, simpleCost + frontCost, renoCarry + buildCarry, frontLoss),
+    14: result(simpleGross + rear1125Sale, simpleCost + rear1125Cost, renoCarry + buildCarry, rear1125Loss),
+    15: result(simpleGross + crossSale, simpleCost + crossCost, renoCarry + buildCarry, lotLoss),
+    16: result(fullGross + frontSale, fullCost + frontCost, renoCarry + buildCarry, frontLoss),
+    17: result(replacementGross, replacementCost, buildCarry),
+    18: result(replacementGross + frontSale, replacementCost + frontCost, 2 * buildCarry, replacementLoss),
+  };
+  return {
+    rows, baseline, intact, keep, target, sale1125, sale1133,
+    lotTie: lotLoss + (lotCost + lotCarry) / keep,
+    buildTie: lotSale + (crossCost + buildCarry - lotCost - lotCarry) / keep,
+    frontCeiling: (frontSale - frontLoss) * keep - frontSite - buildCarry - target,
+    simpleTie: simpleResale - (simpleCost + renoCarry) / keep,
+    fullTie: simpleResale + (fullCost - simpleCost) / keep,
+  };
+}
+
+function tabs(id, groups, selected, choose) {
+  const container = $(id);
+  if (!container.children.length) {
+    groups.forEach(([name], index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = name;
+      button.addEventListener('click', () => choose(index));
+      container.append(button);
+    });
+  }
+  Array.from(container.children).forEach((button, index) => {
+    button.setAttribute('aria-pressed', String(selected === index));
+  });
+}
+
+function drawInputs() {
+  tabs('input-groups', inputGroups, inputGroup, index => { inputGroup = index; drawInputs(); });
+  $('fields').replaceChildren(...inputGroups[inputGroup][1].map(index => {
+    const [label, value] = source.fields[index];
+    const max = index === 26 ? 30 : 10000;
+    const sliderMax = Math.max(value * 2, inputs[index], index === 26 ? 15 : 100);
+    const field = document.createElement('div');
+    field.className = 'field';
+    field.innerHTML = `<label for="num-${index}">${label}</label>
+      <input type="range" aria-label="${label} slider" min="0" max="${Math.min(max, sliderMax)}" step="0.1" value="${inputs[index]}">
+      <input id="num-${index}" type="number" min="0" max="${max}" step="0.1" value="${inputs[index]}" aria-describedby="input-hint">`;
+    const [slider, number] = field.querySelectorAll('input');
+    slider.addEventListener('input', () => {
+      number.value = slider.value;
+      inputs[index] = slider.valueAsNumber;
+      drawResults();
+    });
+    number.addEventListener('input', () => {
+      if (!number.validity.valid || !Number.isFinite(number.valueAsNumber)) return;
+      inputs[index] = number.valueAsNumber;
+      slider.max = Math.max(+slider.max, inputs[index]);
+      slider.value = number.value;
+      drawResults();
+    });
+    number.addEventListener('blur', () => { number.value = inputs[index]; });
+    return field;
+  }));
+}
+
+function pathCard(index, state) {
+  const [[title, sales], , , , , [status, gate, risk, detail]] = source.rows[index];
+  const row = state.rows[index];
+  const notes = {
+    1: `At the same selling cost rate, the package needs ${cash(state.baseline)} gross to tie two independent sales.`,
+    4: `Selling only 1125 nets ${cash(state.sale1125 * state.keep)}. Selling only 1133 nets ${cash(state.sale1133 * state.keep)}. You still own the other parcel.`,
+    5: `Every $10K of prep needs ${cash(10 / state.keep)} in added gross sale value before extra holding costs.`,
+  };
+  const figures = row ? `<div class="numbers"><div><strong>${cash(row.net)}</strong><small>Modeled net</small></div>
+    <div><strong class="${tone(row.change)}">${delta(row.change)}</strong><small>vs. selling both as-is</small></div>
+    <div><strong>${cash(row.spend + row.carry)}</strong><small>Spend + carry</small></div></div>`
+    : '<p><strong>Unpriced · no comparison ranking</strong></p>';
+  const breakdown = row ? `<p>Gross after property value loss: ${cash(row.gross)} · Selling costs: ${cash(row.gross * (1-state.keep))} · Project spend: ${cash(row.spend)} · Carry: ${cash(row.carry)} · Property value loss: ${cash(row.loss)}.</p>` : '';
+  const badge = status === 'Weak at inputs' ? risk : status;
+  const gateText = index === 8
+    ? 'Compare the full structural scope and resale price directly with the simplified renovation.'
+    : gate;
+  return `<article class="card"><span class="badge">${badge} · ${sales}</span>
+    <h3>${title}</h3>${figures}<p>${gateText}</p>
+    <details data-path="${index}"><summary>See trade-offs and cost breakdown</summary>
+    <p class="muted">${risk}</p>${breakdown}<p>${notes[index] ?? detail}</p></details></article>`;
+}
+
+function drawResults() {
+  const state = model(inputs);
+  const { rows, target, lotTie, buildTie, frontCeiling, simpleTie, fullTie, keep } = state;
+  $('headline').innerHTML = [
+    ['Sell both as-is', cash(state.intact), 'Baseline net'],
+    ['Sell approved rear lot', delta(rows[2].change), 'vs. baseline · approvals pending'],
+    ['Simplify 1133 renovation', delta(rows[7].change), 'vs. baseline · price the work'],
+    ['Renovate + sell rear lot', delta(rows[12].change), 'vs. baseline · both gates apply'],
+  ].map(([title, amount, caption]) => `<div class="metric"><div class="metric-label">${title}</div><strong>${amount}</strong><small>${caption}</small></div>`).join('');
+  const opened = new Set(Array.from($('paths').querySelectorAll('details[open]'), el => el.dataset.path));
+  $('paths').innerHTML = pathGroups[pathGroup][1].map(index => pathCard(index, state)).join('');
+  $('paths').querySelectorAll('details').forEach(el => { el.open = opened.has(el.dataset.path); });
+  $('thresholds').innerHTML = [
+    ['Minimum rear lot sale price', cash(lotTie), `Ties selling both intact. To add ${cash(target)}, aim for ${cash(lotTie + target / keep)}.`],
+    ['Build or sell the same rear lot?', cash(buildTie), `Finished sale price to tie selling the approved lot. To add ${cash(target)}, aim for ${cash(buildTie + target / keep)}. Uses placeholder build costs.`],
+    ['1133 front structure budget', frontCeiling < 0 ? 'No room for structure cost' : cash(frontCeiling), `Maximum structure spend to add ${cash(target)} vs. intact after site work, carry, selling costs and lost yard value.`],
+    ['1133 as-is offer that ties renovation', cash(simpleTie), 'An as-is gross offer above this amount nets more than the simplified renovation at current inputs.'],
+    ['Full renovation resale needed', cash(fullTie), '1133 gross sale price needed for the full renovation to match the simplified scope on the same site.'],
+    ['What a miss costs', cash(10 * keep), `Net reduction per $10K drop in sale price. A $10K cost overrun reduces net by $10K. A separate curb cut screened at $8K–$16K more needs ${cash(8/keep)}–${cash(16/keep)} in added gross value plus approval.`],
+  ].map(([title, value, note]) => `<article class="card"><h3>${title}</h3><strong>${value}</strong><p class="muted">${note}</p></article>`).join('');
+}
+
+$('maps').innerHTML = source.maps.filter((_, index) => index % 2 === 0).map((title, index) =>
+  `<details><summary>${title}</summary><p>${source.maps[index*2+1]}</p></details>`).join('');
+$('reset').addEventListener('click', () => {
+  inputs = [...defaults];
+  drawInputs();
+  drawResults();
+});
+tabs('path-groups', pathGroups, pathGroup, function selectPath(index) {
+  pathGroup = index;
+  tabs('path-groups', pathGroups, pathGroup, selectPath);
+  drawResults();
+});
+drawInputs();
+drawResults();
+</script>
+</body>
+</html>
